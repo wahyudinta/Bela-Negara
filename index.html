@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="id">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260717-05-8209e4e"}');</script><script src="/_sdk/f432b76fb310b513.telemetry_sdk.js" integrity="sha512-9FJQ55EKmmqhyyik8BhrMVfm0+iYYfb8uOlRsjtkxJMEI97qOVEI4PnHohDjQAtvAep0IOEpdQ64eki0sz62ug=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelajaran Bela Negara</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+        body { font-family: 'Work Sans', sans-serif; }
+        .vh-full { min-height: calc(100 * min(var(--vh, 1vh), 1vh)); }
+        .fade-in { animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  <script src="/_sdk/9432170dbd2ae0df.resizing_sdk.js" type="text/javascript" integrity="sha512-FeT+58sb1f9ejWPWFjCbJvTT+SDwGV+ngrHUnlO7TWEOoqwOLj6p256kO3vOL7DIWl1cIgrobiof8v2bOigwPg=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full">
+  <header data-template-id="header-bg" class="canva-header w-full bg-emerald-900 text-white">
+   <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+    <h1 data-template-id="site-title" class="canva-text font-bold text-xl"></h1><button id="btn-scores" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm transition"> <i data-lucide="bar-chart-2" style="width:16px;height:16px"></i> Nilai </button>
+   </div>
+  </header><!-- HERO -->
+  <section id="view-home" class="w-full">
+   <div class="relative w-full h-64 md:h-80 overflow-hidden"><img data-template-id="hero-img" class="canva-image w-full h-full object-cover" loading="lazy">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+     <div>
+      <h2 data-template-id="hero-title" class="canva-text text-white font-bold text-3xl"></h2>
+      <p data-template-id="hero-subtitle" class="canva-text text-white/80 mt-1"></p>
+     </div>
+    </div>
+   </div>
+   <div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex gap-3 mb-6"><button id="btn-kelas10" class="px-5 py-2 rounded-full font-semibold bg-emerald-700 text-white transition hover:bg-emerald-800">Kelas X</button> <button id="btn-kelas11" class="px-5 py-2 rounded-full font-semibold bg-gray-200 text-gray-700 transition hover:bg-gray-300">Kelas XI</button>
+    </div>
+    <div id="material-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+   </div>
+  </section><!-- MATERIAL VIEW -->
+  <section id="view-material" class="w-full hidden fade-in">
+   <div class="max-w-4xl mx-auto px-4 py-6"><button id="btn-back-home" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-900 mb-4 font-medium"> <i data-lucide="arrow-left" style="width:18px;height:18px"></i> Kembali </button>
+    <h2 id="material-title" class="text-2xl font-bold text-gray-900 mb-4"></h2>
+    <div id="material-content" class="prose max-w-none text-gray-700 leading-relaxed space-y-4 mb-8"></div>
+    <div class="flex flex-wrap gap-3"><button id="btn-diagnostik" class="px-5 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-semibold transition">Diagnostik (15 Soal)</button> <button id="btn-posttest" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition">Post-Test (30 Soal)</button>
+    </div>
+   </div>
+  </section><!-- ASSESSMENT VIEW -->
+  <section id="view-assessment" class="w-full hidden fade-in">
+   <div class="max-w-3xl mx-auto px-4 py-6"><button id="btn-back-material" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-900 mb-4 font-medium"> <i data-lucide="arrow-left" style="width:18px;height:18px"></i> Kembali ke Materi </button>
+    <div id="name-form" class="bg-white rounded-xl shadow p-6 mb-6"><label class="block font-semibold text-gray-800 mb-2" for="student-name-input">Nama Siswa</label> <input id="student-name-input" type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Masukkan nama lengkap"> <button id="btn-start-test" class="mt-4 px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition">Mulai</button>
+    </div>
+    <div id="quiz-container" class="hidden space-y-6">
+     <div class="flex items-center justify-between mb-2">
+      <h3 id="quiz-title" class="text-xl font-bold text-gray-900"></h3><span id="quiz-progress" class="text-sm text-gray-500"></span>
+     </div>
+     <div id="quiz-questions"></div><button id="btn-submit-quiz" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-lg transition hidden">Selesai &amp; Lihat Nilai</button>
+    </div>
+   </div>
+  </section><!-- RESULT VIEW -->
+  <section id="view-result" class="w-full hidden fade-in">
+   <div class="max-w-md mx-auto px-4 py-12 text-center">
+    <div class="bg-white rounded-2xl shadow-lg p-8">
+     <div id="result-icon" class="text-6xl mb-4">
+      🎉
+     </div>
+     <h2 id="result-heading" class="text-2xl font-bold text-gray-900 mb-2"></h2>
+     <p id="result-detail" class="text-gray-600 mb-4"></p>
+     <div id="result-score" class="text-5xl font-extrabold text-emerald-600 mb-6"></div><button id="btn-back-home2" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition">Kembali ke Beranda</button>
+    </div>
+   </div>
+  </section><!-- SCORES VIEW -->
+  <section id="view-scores" class="w-full hidden fade-in">
+   <div class="max-w-5xl mx-auto px-4 py-6"><button id="btn-back-home3" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-900 mb-4 font-medium"> <i data-lucide="arrow-left" style="width:18px;height:18px"></i> Kembali </button>
+    <h2 class="text-2xl font-bold text-gray-900 mb-4">Riwayat Nilai</h2>
+    <div id="scores-table-wrap" class="overflow-x-auto bg-white rounded-xl shadow"></div>
+    <p id="scores-empty" class="text-center text-gray-400 py-8 hidden">Belum ada data nilai.</p>
+   </div>
+  </section>
+  <script src="/_sdk/b7bbbe551ba4f8f5.editing_sdk.js" integrity="sha512-h06pMz6KcVo4Wjvoggb4sS5DZpb55bTriAzBmA0YwbkBA3z2ZXl8CBEbCWT+/fAsm0SwDejJ7jJHOZsLZKqPoQ=="></script>
+  <script src="/_sdk/e3937a0574eb2d69.data_sdk.js" integrity="sha512-xbp/ACqEQy1aDxYMtXTrR3y5MUbzxuggRR/9sD48Gl4VhLMMCiAHsxMaFV6DTdeBpR6ymF+t2zhPKYkWM3+Jfw=="></script>
+  <script>
+// ===== DATA =====
+const materialsData = {
+    "10": [
+        {
+            id: "k10-1",
+            title: "Pendidikan Dasar Kedisiplinan dan Kepemimpinan",
+            content: `<h3>A. Pengertian Kedisiplinan</h3><p>Kedisiplinan adalah sikap mental yang mencerminkan ketaatan dan kepatuhan terhadap aturan, norma, dan tata tertib yang berlaku. Dalam konteks bela negara, kedisiplinan merupakan fondasi utama pembentukan karakter warga negara yang tangguh.</p><h3>B. Prinsip-Prinsip Kedisiplinan</h3><p>1. <strong>Tepat waktu</strong> — menghargai waktu sebagai sumber daya terbatas.<br>2. <strong>Konsistensi</strong> — melaksanakan tugas secara berulang tanpa pengecualian.<br>3. <strong>Tanggung jawab</strong> — mempertanggungjawabkan setiap tindakan.<br>4. <strong>Pengendalian diri</strong> — mampu menahan dorongan yang bertentangan dengan aturan.</p><h3>C. Kepemimpinan</h3><p>Kepemimpinan adalah kemampuan mempengaruhi dan mengarahkan orang lain untuk mencapai tujuan bersama. Seorang pemimpin harus memiliki: integritas, keberanian, empati, dan kemampuan komunikasi.</p><h3>D. Gaya Kepemimpinan</h3><p>1. <strong>Otoriter</strong> — pemimpin mengambil keputusan sendiri, cocok untuk kondisi darurat.<br>2. <strong>Demokratis</strong> — melibatkan anggota dalam pengambilan keputusan.<br>3. <strong>Delegatif</strong> — memberikan kewenangan kepada bawahan yang mampu.<br>4. <strong>Situasional</strong> — menyesuaikan gaya dengan kondisi yang dihadapi.</p><h3>E. Penerapan dalam Bela Negara</h3><p>Kedisiplinan dan kepemimpinan diterapkan melalui: kegiatan upacara, latihan baris-berbaris, kerja kelompok, dan tugas-tugas kepemimpinan di lingkungan sekolah.</p>`,
+            diagnostik: [
+                {q:"Apa yang dimaksud dengan kedisiplinan?",o:["Sikap mental ketaatan terhadap aturan","Kemampuan memimpin","Keberanian berperang","Kekuatan fisik"],a:0},
+                {q:"Prinsip kedisiplinan yang berkaitan dengan menghargai waktu adalah...",o:["Konsistensi","Tepat waktu","Tanggung jawab","Pengendalian diri"],a:1},
+                {q:"Gaya kepemimpinan yang melibatkan anggota dalam keputusan disebut...",o:["Otoriter","Delegatif","Demokratis","Situasional"],a:2},
+                {q:"Fondasi utama pembentukan karakter bela negara adalah...",o:["Kekayaan","Kedisiplinan","Popularitas","Kekuasaan"],a:1},
+                {q:"Kemampuan mempengaruhi orang lain untuk mencapai tujuan bersama disebut...",o:["Kedisiplinan","Keberanian","Kepemimpinan","Ketaatan"],a:2},
+                {q:"Gaya kepemimpinan yang cocok untuk kondisi darurat adalah...",o:["Demokratis","Delegatif","Situasional","Otoriter"],a:3},
+                {q:"Yang bukan merupakan ciri pemimpin yang baik adalah...",o:["Integritas","Empati","Egois","Keberanian"],a:2},
+                {q:"Pengendalian diri berarti...",o:["Menahan dorongan yang bertentangan dengan aturan","Mengikuti keinginan sendiri","Membiarkan orang lain","Tidak peduli"],a:0},
+                {q:"Gaya delegatif artinya...",o:["Pemimpin memutuskan sendiri","Memberikan kewenangan kepada bawahan","Tidak ada pemimpin","Semua setara"],a:1},
+                {q:"Konsistensi dalam kedisiplinan berarti...",o:["Kadang patuh kadang tidak","Melaksanakan tugas berulang tanpa pengecualian","Hanya patuh saat diawasi","Patuh saat senang saja"],a:1},
+                {q:"Contoh penerapan kedisiplinan di sekolah adalah...",o:["Membolos","Terlambat","Mengikuti upacara dengan tertib","Bermain saat pelajaran"],a:2},
+                {q:"Kepemimpinan situasional artinya...",o:["Selalu demokratis","Menyesuaikan gaya dengan kondisi","Selalu otoriter","Tidak memimpin"],a:1},
+                {q:"Tanggung jawab berarti...",o:["Menyalahkan orang lain","Mempertanggungjawabkan setiap tindakan","Menghindar dari tugas","Diam saja"],a:1},
+                {q:"Latihan baris-berbaris melatih...",o:["Kedisiplinan dan kekompakan","Kekayaan","Kemalasan","Individualisme"],a:0},
+                {q:"Integritas seorang pemimpin berarti...",o:["Sering berbohong","Jujur dan konsisten","Licik","Plin-plan"],a:1}
+            ],
+            posttest: [
+                {q:"Kedisiplinan adalah sikap mental yang mencerminkan...",o:["Ketaatan terhadap aturan","Kemalasan","Ketidakpedulian","Pemberontakan"],a:0},
+                {q:"Yang termasuk prinsip kedisiplinan kecuali...",o:["Tepat waktu","Konsistensi","Kemalasan","Pengendalian diri"],a:2},
+                {q:"Pemimpin demokratis adalah...",o:["Memutuskan sendiri","Melibatkan anggota","Tidak peduli","Diktator"],a:1},
+                {q:"Kepemimpinan otoriter cocok untuk...",o:["Situasi santai","Kondisi darurat","Liburan","Bermain"],a:1},
+                {q:"Empati dalam kepemimpinan berarti...",o:["Tidak peduli perasaan orang lain","Memahami perasaan orang lain","Egois","Marah-marah"],a:1},
+                {q:"Penerapan kedisiplinan melalui upacara melatih...",o:["Ketertiban","Kemalasan","Ketidakdisiplinan","Keegoisan"],a:0},
+                {q:"Gaya kepemimpinan yang memberikan wewenang penuh adalah...",o:["Otoriter","Demokratis","Delegatif","Situasional"],a:2},
+                {q:"Fondasi karakter warga negara yang tangguh adalah...",o:["Kekayaan materi","Kedisiplinan","Kemalasan","Ketergantungan"],a:1},
+                {q:"Sifat yang harus dimiliki pemimpin adalah...",o:["Integritas dan keberanian","Kemalasan dan ketidakjujuran","Egois dan sombong","Penakut dan lemah"],a:0},
+                {q:"Konsistensi berarti melaksanakan tugas...",o:["Kadang-kadang","Berulang tanpa pengecualian","Saat mood baik","Tidak pernah"],a:1},
+                {q:"Kerja kelompok melatih...",o:["Individualisme","Kepemimpinan dan kerjasama","Kemalasan","Keegoisan"],a:1},
+                {q:"Tepat waktu termasuk prinsip...",o:["Kepemimpinan","Kedisiplinan","Korupsi","Kemalasan"],a:1},
+                {q:"Yang bukan gaya kepemimpinan adalah...",o:["Otoriter","Demokratis","Manipulatif","Delegatif"],a:2},
+                {q:"Tanggung jawab seorang siswa termasuk...",o:["Mengerjakan tugas","Membolos","Mencontek","Berbohong"],a:0},
+                {q:"Pemimpin yang baik harus mampu...",o:["Berkomunikasi efektif","Menyembunyikan informasi","Mengabaikan bawahan","Bersikap arogan"],a:0},
+                {q:"Kedisiplinan dalam bela negara bertujuan...",o:["Membentuk karakter tangguh","Membuat siswa takut","Menghukum siswa","Mempermalukan siswa"],a:0},
+                {q:"Pengendalian diri diperlukan agar...",o:["Bertindak semena-mena","Tidak melanggar aturan","Bebas berbuat apa saja","Mengabaikan norma"],a:1},
+                {q:"Kepemimpinan dapat dilatih melalui...",o:["Tidur","Bermain game","Organisasi sekolah","Membolos"],a:2},
+                {q:"Gaya situasional berarti pemimpin...",o:["Kaku","Fleksibel sesuai situasi","Tidak punya pendirian","Selalu berubah tanpa alasan"],a:1},
+                {q:"Integritas berkaitan dengan...",o:["Kejujuran","Kebohongan","Kemunafikan","Kelicikan"],a:0},
+                {q:"Kedisiplinan harus diterapkan...",o:["Hanya saat diawasi","Setiap saat","Saat ujian saja","Kadang-kadang"],a:1},
+                {q:"Pemimpin delegatif memberikan kepercayaan kepada...",o:["Diri sendiri saja","Bawahan yang mampu","Orang asing","Tidak ada"],a:1},
+                {q:"Keberanian seorang pemimpin berarti...",o:["Nekat tanpa perhitungan","Berani mengambil keputusan yang tepat","Takut pada semua hal","Menghindar dari tanggung jawab"],a:1},
+                {q:"Tujuan latihan kepemimpinan di sekolah adalah...",o:["Membentuk pemimpin masa depan","Membuang waktu","Menghukum siswa","Mencari popularitas"],a:0},
+                {q:"Yang merupakan contoh kedisiplinan adalah...",o:["Datang terlambat","Memakai seragam sesuai aturan","Tidak mengerjakan PR","Membolos"],a:1},
+                {q:"Empati membantu pemimpin untuk...",o:["Mengabaikan orang lain","Memahami kebutuhan anggota","Bersikap egois","Mempermalukan bawahan"],a:1},
+                {q:"Kedisiplinan dan kepemimpinan saling berkaitan karena...",o:["Pemimpin harus disiplin sebagai teladan","Tidak ada hubungannya","Disiplin tidak penting","Pemimpin bebas dari aturan"],a:0},
+                {q:"Sikap pemimpin yang berintegritas adalah...",o:["Konsisten antara ucapan dan tindakan","Sering berubah-ubah","Berbohong demi keuntungan","Mengkhianati kepercayaan"],a:0},
+                {q:"Kedisiplinan membentuk...",o:["Kelemahan","Karakter kuat","Kemalasan","Ketergantungan"],a:1},
+                {q:"Manfaat kedisiplinan bagi siswa adalah...",o:["Membuang waktu","Meningkatkan prestasi","Menurunkan motivasi","Menambah masalah"],a:1}
+            ]
+        },
+        {
+            id: "k10-2",
+            title: "Tataran/Nilai-nilai Dasar Bela Negara dan Sistem Pertahanan Negara",
+            content: `<h3>A. Pengertian Bela Negara</h3><p>Bela negara adalah tekad, sikap, dan perilaku warga negara yang dijiwai oleh kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945 dalam menjamin kelangsungan hidup bangsa dan negara. (UU No. 3 Tahun 2002 tentang Pertahanan Negara)</p><h3>B. Nilai-Nilai Dasar Bela Negara</h3><p>1. <strong>Cinta Tanah Air</strong> — mencintai dan menjaga keutuhan wilayah NKRI.<br>2. <strong>Kesadaran Berbangsa dan Bernegara</strong> — memahami hak dan kewajiban sebagai warga negara.<br>3. <strong>Yakin akan Pancasila sebagai Ideologi Negara</strong> — menjadikan Pancasila sebagai pedoman hidup.<br>4. <strong>Rela Berkorban untuk Bangsa dan Negara</strong> — mengutamakan kepentingan bangsa di atas kepentingan pribadi.<br>5. <strong>Memiliki Kemampuan Awal Bela Negara</strong> — secara fisik dan psikis siap membela negara.</p><h3>C. Sistem Pertahanan Negara</h3><p>Indonesia menganut Sistem Pertahanan Semesta (Sishankamrata) yang melibatkan seluruh komponen bangsa:</p><p>1. <strong>Komponen Utama</strong> — TNI (Tentara Nasional Indonesia)<br>2. <strong>Komponen Cadangan</strong> — warga negara, SDA, sarana prasarana yang disiapkan<br>3. <strong>Komponen Pendukung</strong> — seluruh sumber daya nasional</p><h3>D. Ancaman terhadap Negara</h3><p>1. <strong>Ancaman Militer</strong>: agresi, pelanggaran wilayah, spionase, sabotase, terorisme bersenjata.<br>2. <strong>Ancaman Non-Militer</strong>: ideologi, politik, ekonomi, sosial budaya, teknologi informasi, keselamatan umum.</p><h3>E. Dasar Hukum Bela Negara</h3><p>- UUD 1945 Pasal 27 Ayat 3: "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."<br>- UUD 1945 Pasal 30 Ayat 1: "Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara."<br>- UU No. 3 Tahun 2002 tentang Pertahanan Negara.</p>`,
+            diagnostik: [
+                {q:"Berapa nilai dasar bela negara?",o:["3","4","5","6"],a:2},
+                {q:"Sistem pertahanan Indonesia disebut...",o:["Sishankamrata","Hankam","Militer total","Pertahanan sipil"],a:0},
+                {q:"Komponen utama pertahanan negara adalah...",o:["Polisi","TNI","Rakyat","Pelajar"],a:1},
+                {q:"Dasar hukum bela negara terdapat pada UUD 1945 Pasal...",o:["26","27 Ayat 3","28","29"],a:1},
+                {q:"Cinta tanah air berarti...",o:["Mencintai negara lain","Menjaga keutuhan NKRI","Tidak peduli negara","Merusak lingkungan"],a:1},
+                {q:"UU tentang Pertahanan Negara adalah...",o:["UU No. 2/2002","UU No. 3/2002","UU No. 4/2002","UU No. 5/2002"],a:1},
+                {q:"Ancaman militer contohnya...",o:["Kemiskinan","Agresi negara lain","Banjir","Inflasi"],a:1},
+                {q:"Komponen cadangan meliputi...",o:["TNI saja","Warga negara dan SDA yang disiapkan","Hanya polisi","Presiden"],a:1},
+                {q:"Rela berkorban berarti...",o:["Mengutamakan kepentingan pribadi","Mengutamakan kepentingan bangsa","Tidak peduli","Egois"],a:1},
+                {q:"Ancaman non-militer contohnya...",o:["Invasi","Perang","Krisis ekonomi","Bom nuklir"],a:2},
+                {q:"Pancasila sebagai ideologi berarti...",o:["Pedoman hidup bangsa","Tidak penting","Hanya simbol","Milik pemerintah saja"],a:0},
+                {q:"Pasal 30 Ayat 1 UUD 1945 tentang...",o:["Pendidikan","Pertahanan dan keamanan","Ekonomi","Agama"],a:1},
+                {q:"Sishankamrata melibatkan...",o:["Hanya militer","Seluruh komponen bangsa","Hanya pemerintah","Orang kaya saja"],a:1},
+                {q:"Kesadaran berbangsa berarti...",o:["Memahami hak dan kewajiban WN","Tidak tahu apa-apa","Acuh tak acuh","Melanggar hukum"],a:0},
+                {q:"Kemampuan awal bela negara meliputi kesiapan...",o:["Fisik dan psikis","Hanya fisik","Hanya mental","Finansial"],a:0}
+            ],
+            posttest: [
+                {q:"Bela negara dijiwai oleh...",o:["Kecintaan kepada NKRI","Kebencian","Ketidakpedulian","Kemalasan"],a:0},
+                {q:"Nilai dasar pertama bela negara adalah...",o:["Rela berkorban","Cinta tanah air","Yakin Pancasila","Kesadaran berbangsa"],a:1},
+                {q:"Sistem pertahanan semesta artinya...",o:["Hanya tentara berperang","Seluruh rakyat terlibat","Tidak ada pertahanan","Pertahanan asing"],a:1},
+                {q:"TNI termasuk komponen...",o:["Cadangan","Pendukung","Utama","Sipil"],a:2},
+                {q:"Spionase termasuk ancaman...",o:["Non-militer","Militer","Alam","Budaya"],a:1},
+                {q:"UUD 1945 Pasal 27 Ayat 3 menyatakan...",o:["WN wajib bela negara","WN bebas dari kewajiban","Hanya tentara bela negara","Bela negara tidak wajib"],a:0},
+                {q:"Komponen pendukung pertahanan adalah...",o:["Hanya TNI","Seluruh SDA nasional","Negara lain","PBB"],a:1},
+                {q:"Ancaman ideologi termasuk ancaman...",o:["Militer","Non-militer","Alam","Fisik"],a:1},
+                {q:"Rela berkorban artinya...",o:["Mementingkan diri sendiri","Mengutamakan bangsa di atas pribadi","Tidak peduli","Egois"],a:1},
+                {q:"Terorisme bersenjata termasuk ancaman...",o:["Non-militer","Militer","Alam","Sosial"],a:1},
+                {q:"Pancasila sebagai ideologi menjadi...",o:["Pedoman hidup","Hiasan","Tidak berguna","Opsional"],a:0},
+                {q:"Pertahanan negara bertujuan...",o:["Menyerang negara lain","Menjaga kedaulatan dan keutuhan","Menindas rakyat","Mencari keuntungan"],a:1},
+                {q:"Kesadaran berbangsa mencakup pemahaman tentang...",o:["Hak dan kewajiban WN","Cara korupsi","Cara melanggar hukum","Ketidakpedulian"],a:0},
+                {q:"Sabotase termasuk ancaman...",o:["Non-militer","Militer","Ekonomi","Sosial"],a:1},
+                {q:"Warga negara dalam Sishankamrata berperan sebagai...",o:["Penonton","Komponen aktif pertahanan","Tidak berperan","Pengganggu"],a:1},
+                {q:"Cinta tanah air diwujudkan dengan...",o:["Merusak lingkungan","Menjaga keutuhan NKRI","Acuh tak acuh","Pindah kewarganegaraan"],a:1},
+                {q:"UU No. 3/2002 mengatur tentang...",o:["Pendidikan","Pertahanan negara","Kesehatan","Lingkungan"],a:1},
+                {q:"Agresi negara asing termasuk...",o:["Ancaman militer","Ancaman non-militer","Bencana alam","Masalah sosial"],a:0},
+                {q:"Kemampuan awal bela negara meliputi...",o:["Kesiapan fisik dan psikis","Kekayaan","Jabatan","Keturunan"],a:0},
+                {q:"Pasal 30 UUD 1945 tentang...",o:["Hankam","Pendidikan","Ekonomi","Budaya"],a:0},
+                {q:"Nilai ke-4 bela negara adalah...",o:["Cinta tanah air","Rela berkorban","Yakin Pancasila","Kesadaran berbangsa"],a:1},
+                {q:"Komponen cadangan disiapkan untuk...",o:["Memperkuat komponen utama","Bermain","Liburan","Tidak ada tujuan"],a:0},
+                {q:"Ancaman teknologi informasi termasuk...",o:["Militer","Non-militer","Alam","Fisik"],a:1},
+                {q:"Bela negara adalah kewajiban...",o:["Tentara saja","Seluruh warga negara","Pemerintah saja","Orang kaya"],a:1},
+                {q:"Pelanggaran wilayah termasuk ancaman...",o:["Non-militer","Militer","Budaya","Ekonomi"],a:1},
+                {q:"Yakin Pancasila berarti...",o:["Ragu terhadap ideologi","Menjadikan Pancasila pedoman","Mengganti ideologi","Tidak percaya Pancasila"],a:1},
+                {q:"Sishankamrata adalah singkatan dari...",o:["Sistem Pertahanan Keamanan Rakyat Semesta","Sistem Pertahanan Militer","Sistem Keamanan Terpusat","Sistem Hankam Negara"],a:0},
+                {q:"Pertahanan semesta melibatkan...",o:["Seluruh komponen bangsa","Militer saja","Polisi saja","Pemerintah saja"],a:0},
+                {q:"Tujuan bela negara adalah...",o:["Menjamin kelangsungan bangsa","Menyerang negara lain","Menindas rakyat","Mencari kekuasaan"],a:0},
+                {q:"Ancaman keselamatan umum termasuk...",o:["Militer","Non-militer","Perang","Invasi"],a:1}
+            ]
+        },
+        {
+            id: "k10-3",
+            title: "Peraturan Baris Berbaris (PBB)",
+            content: `<h3>A. Pengertian PBB</h3><p>Peraturan Baris Berbaris (PBB) adalah suatu wujud latihan fisik yang diperlukan guna menanamkan kebiasaan dalam tata cara kehidupan yang diarahkan kepada terbentuknya suatu perwatakan tertentu. (Keputusan Panglima TNI Nomor Kep/966/X/2013)</p><h3>B. Tujuan PBB</h3><p>1. Menumbuhkan sikap jasmani yang tegap, tangkas, rasa disiplin dan tanggung jawab.<br>2. Menumbuhkan rasa persatuan dan kekompakan.<br>3. Menumbuhkan rasa percaya diri dan keberanian.<br>4. Melatih ketaatan dan kepatuhan terhadap perintah.</p><h3>C. Aba-aba dalam PBB</h3><p>Aba-aba terdiri dari:<br>1. <strong>Aba-aba petunjuk</strong> — menunjukkan gerakan yang akan dilakukan. Contoh: "Hadap kanan..."<br>2. <strong>Aba-aba pelaksanaan</strong> — tanda mulai gerakan. Contoh: "...GERAK!"<br>3. <strong>Aba-aba peringatan</strong> — menyiapkan pasukan. Contoh: "SIAP..."</p><h3>D. Sikap Dasar</h3><p>1. <strong>Sikap Sempurna (SIAP)</strong>: berdiri tegak, kedua tumit rapat, kedua kaki membentuk sudut 60°, tangan mengepal di samping paha, pandangan lurus ke depan.<br>2. <strong>Sikap Istirahat (ISTIRAHAT)</strong>: kaki kiri digeser ke kiri selebar bahu, kedua tangan di belakang pinggang, tangan kanan memegang pergelangan tangan kiri.</p><h3>E. Gerakan di Tempat</h3><p>1. Hadap Kanan/Kiri — berputar 90° ke kanan/kiri dengan tumpuan tumit kanan dan ujung kaki kiri (hadap kanan), atau sebaliknya.<br>2. Balik Kanan — berputar 180° ke belakang.<br>3. Hormat — tangan kanan diangkat, jari-jari rapat dan lurus, ujung jari telunjuk menyentuh pelipis kanan.</p><h3>F. Gerakan Berjalan</h3><p>1. <strong>Jalan biasa</strong> — langkah 65 cm, 120 langkah per menit.<br>2. <strong>Langkah tegap</strong> — kaki diangkat 20 cm dari tanah, langkah 65 cm.<br>3. <strong>Lari</strong> — langkah 80 cm, 165 langkah per menit.</p>`,
+            diagnostik: [
+                {q:"PBB singkatan dari...",o:["Peraturan Baris Berbaris","Persatuan Bangsa-Bangsa","Peraturan Bela Bangsa","Perintah Baris Bersama"],a:0},
+                {q:"Tujuan PBB antara lain...",o:["Melatih kemalasan","Menumbuhkan disiplin","Membuat lelah","Menghukum siswa"],a:1},
+                {q:"Sudut kedua kaki pada sikap sempurna adalah...",o:["45°","60°","90°","30°"],a:1},
+                {q:"Aba-aba pelaksanaan ditandai dengan...",o:["Suara pelan","Teriakan 'GERAK'","Bisikan","Tepuk tangan"],a:1},
+                {q:"Pada sikap istirahat, kaki digeser selebar...",o:["Bahu","Dua kali bahu","Sempit","Satu langkah"],a:0},
+                {q:"Hadap kanan berputar...",o:["180°","45°","90°","360°"],a:2},
+                {q:"Balik kanan berputar...",o:["90°","180°","360°","45°"],a:1},
+                {q:"Langkah tegap mengangkat kaki setinggi...",o:["10 cm","20 cm","30 cm","50 cm"],a:1},
+                {q:"Jalan biasa berjarak langkah...",o:["50 cm","65 cm","80 cm","100 cm"],a:1},
+                {q:"Gerakan hormat menggunakan tangan...",o:["Kiri","Kanan","Dua-duanya","Tidak ada"],a:1},
+                {q:"Aba-aba petunjuk berfungsi...",o:["Menunjukkan gerakan yang akan dilakukan","Menghentikan gerakan","Membuat bingung","Tidak penting"],a:0},
+                {q:"Pada sikap sempurna, pandangan...",o:["Ke bawah","Lurus ke depan","Ke atas","Ke samping"],a:1},
+                {q:"PBB melatih...",o:["Ketaatan dan kepatuhan","Kemalasan","Ketidakdisiplinan","Egois"],a:0},
+                {q:"Kecepatan lari dalam PBB adalah...",o:["120 langkah/menit","165 langkah/menit","100 langkah/menit","200 langkah/menit"],a:1},
+                {q:"Pada sikap istirahat, tangan berada di...",o:["Samping paha","Belakang pinggang","Depan dada","Atas kepala"],a:1}
+            ],
+            posttest: [
+                {q:"PBB bertujuan membentuk...",o:["Perwatakan tertentu","Kemalasan","Ketidakdisiplinan","Kelemahan"],a:0},
+                {q:"Dasar hukum PBB TNI adalah...",o:["Kep/966/X/2013","UU No. 1/2000","PP No. 5/2010","Perpres 10/2015"],a:0},
+                {q:"Aba-aba terdiri dari... jenis",o:["2","3","4","5"],a:1},
+                {q:"Aba-aba 'Hadap kanan' termasuk aba-aba...",o:["Pelaksanaan","Peringatan","Petunjuk","Pembatalan"],a:2},
+                {q:"'GERAK' termasuk aba-aba...",o:["Petunjuk","Pelaksanaan","Peringatan","Istirahat"],a:1},
+                {q:"Sikap sempurna disebut juga...",o:["SIAP","ISTIRAHAT","JALAN","LARI"],a:0},
+                {q:"Tumit pada sikap sempurna harus...",o:["Terbuka lebar","Rapat","Satu kaki diangkat","Bersilang"],a:1},
+                {q:"Tangan pada sikap sempurna...",o:["Di belakang","Mengepal di samping paha","Di atas kepala","Menyilang dada"],a:1},
+                {q:"Kaki kiri pada sikap istirahat digeser ke...",o:["Kanan","Kiri selebar bahu","Depan","Belakang"],a:1},
+                {q:"Tangan kanan pada istirahat memegang...",o:["Pergelangan tangan kiri","Pinggang","Tidak memegang apa-apa","Senapan"],a:0},
+                {q:"Hadap kanan bertumpu pada...",o:["Tumit kanan dan ujung kaki kiri","Ujung kaki kanan","Kedua tumit","Satu kaki"],a:0},
+                {q:"Balik kanan dilakukan berputar ke...",o:["Depan","Belakang","Samping","Atas"],a:1},
+                {q:"Hormat dilakukan dengan ujung jari menyentuh...",o:["Dagu","Pelipis kanan","Bahu","Hidung"],a:1},
+                {q:"Jalan biasa 120 langkah per...",o:["Detik","Menit","Jam","Hari"],a:1},
+                {q:"Langkah lari berjarak...",o:["65 cm","80 cm","50 cm","100 cm"],a:1},
+                {q:"PBB menanamkan kebiasaan dalam...",o:["Tata cara kehidupan","Bermain","Bersantai","Tidur"],a:0},
+                {q:"Rasa persatuan dilatih melalui...",o:["PBB","Bermain sendiri","Tidur","Makan"],a:0},
+                {q:"Jari-jari pada gerakan hormat harus...",o:["Terbuka","Rapat dan lurus","Ditekuk","Mengepal"],a:1},
+                {q:"Langkah tegap digunakan saat...",o:["Upacara resmi","Bersantai","Tidur","Makan"],a:0},
+                {q:"Aba-aba peringatan contohnya...",o:["GERAK","SIAP","JALAN","Hadap kanan"],a:1},
+                {q:"PBB melatih rasa...",o:["Percaya diri dan keberanian","Takut","Malas","Pengecut"],a:0},
+                {q:"Pada jalan biasa, langkah dimulai dengan kaki...",o:["Kanan","Kiri","Dua-duanya","Bebas"],a:1},
+                {q:"Kecepatan jalan biasa adalah...",o:["120 langkah/menit","165 langkah/menit","100 langkah/menit","80 langkah/menit"],a:0},
+                {q:"Sikap istirahat boleh dilakukan tanpa...",o:["Aba-aba","Bicara atau bergerak berlebihan","Tenang","Diam"],a:1},
+                {q:"Formasi baris berbaris bertujuan...",o:["Keteraturan dan kekompakan","Kerusuhan","Kekacauan","Individualisme"],a:0},
+                {q:"PBB wajib diikuti dengan sikap...",o:["Malas","Serius dan disiplin","Bercanda","Acuh"],a:1},
+                {q:"Gerakan di tempat dilakukan tanpa...",o:["Berpindah tempat","Bergerak","Berdiri","Bernafas"],a:0},
+                {q:"Kedua kaki membentuk sudut 60° pada...",o:["Sikap istirahat","Sikap sempurna","Jalan biasa","Lari"],a:1},
+                {q:"Tujuan PBB yang berkaitan dengan mental adalah...",o:["Rasa disiplin dan tanggung jawab","Kelelahan fisik","Kelemahan","Ketakutan"],a:0},
+                {q:"PBB dilaksanakan secara...",o:["Individual","Kelompok/regu","Sendiri-sendiri","Bebas"],a:1}
+            ]
+        },
+        {
+            id: "k10-4",
+            title: "Tata Upacara Sekolah dan Tata Upacara Militer",
+            content: `<h3>A. Tata Upacara Sekolah</h3><p>Upacara bendera di sekolah dilaksanakan setiap hari Senin dan hari-hari besar nasional berdasarkan Permendikbud No. 22 Tahun 2018.</p><h3>B. Susunan Upacara Sekolah</h3><p>1. Pembina Upacara<br>2. Pemimpin Upacara<br>3. Pengibar Bendera (Paskibra)<br>4. Pembaca Teks Pancasila<br>5. Pembaca Teks Pembukaan UUD 1945<br>6. Pemimpin Lagu<br>7. Pembaca Doa<br>8. Peserta Upacara</p><h3>C. Urutan Pelaksanaan Upacara Sekolah</h3><p>1. Persiapan — peserta berkumpul, pemimpin upacara mengambil alih pimpinan.<br>2. Penghormatan kepada Pembina Upacara.<br>3. Pengibaran Bendera Merah Putih diiringi lagu Indonesia Raya.<br>4. Mengheningkan cipta.<br>5. Pembacaan teks Pancasila.<br>6. Pembacaan teks Pembukaan UUD 1945.<br>7. Amanat Pembina Upacara.<br>8. Pembacaan doa.<br>9. Penurunan bendera (jika upacara sore).<br>10. Upacara selesai.</p><h3>D. Tata Upacara Militer</h3><p>Upacara militer dilaksanakan sesuai Peraturan Panglima TNI dan memiliki tingkat formalitas lebih tinggi.</p><h3>E. Perbedaan Upacara Sekolah dan Militer</h3><p>1. <strong>Kelengkapan</strong>: militer menggunakan senjata, sekolah tidak.<br>2. <strong>Komando</strong>: militer menggunakan komando militer standar, sekolah lebih sederhana.<br>3. <strong>Formasi</strong>: militer lebih kompleks dan rigid.<br>4. <strong>Penghormatan</strong>: militer menggunakan hormat militer dengan aturan ketat.</p><h3>F. Etika dalam Upacara</h3><p>1. Berpakaian rapi dan lengkap.<br>2. Tidak berbicara selama upacara berlangsung.<br>3. Mengikuti seluruh rangkaian dengan khidmat.<br>4. Memberikan penghormatan dengan benar.</p>`,
+            diagnostik: [
+                {q:"Upacara bendera di sekolah dilaksanakan setiap...",o:["Jumat","Senin","Rabu","Sabtu"],a:1},
+                {q:"Pembina upacara biasanya adalah...",o:["Siswa","Kepala Sekolah/Guru","Tukang kebun","Orang tua"],a:1},
+                {q:"Paskibra bertugas sebagai...",o:["Pembaca doa","Pengibar bendera","Pemimpin lagu","Peserta biasa"],a:1},
+                {q:"Lagu yang mengiringi pengibaran bendera adalah...",o:["Garuda Pancasila","Indonesia Raya","Bagimu Negeri","Maju Tak Gentar"],a:1},
+                {q:"Perbedaan utama upacara militer dan sekolah adalah...",o:["Militer menggunakan senjata","Tidak ada perbedaan","Sekolah lebih sulit","Militer lebih santai"],a:0},
+                {q:"Mengheningkan cipta bertujuan...",o:["Tidur","Mengenang jasa pahlawan","Bermain","Berbicara"],a:1},
+                {q:"Permendikbud yang mengatur upacara sekolah adalah No...",o:["20/2018","22/2018","25/2018","30/2018"],a:1},
+                {q:"Etika upacara yang benar adalah...",o:["Berbicara saat upacara","Berpakaian rapi","Bermain HP","Duduk santai"],a:1},
+                {q:"Urutan pertama pelaksanaan upacara adalah...",o:["Pengibaran bendera","Persiapan","Amanat","Doa"],a:1},
+                {q:"Teks yang dibacakan setelah mengheningkan cipta adalah...",o:["Doa","Pancasila","Amanat","Pembukaan UUD"],a:1},
+                {q:"Formasi upacara militer bersifat...",o:["Santai","Kompleks dan rigid","Bebas","Acak"],a:1},
+                {q:"Pemimpin upacara bertugas...",o:["Mengambil alih pimpinan upacara","Membaca doa","Mengibar bendera","Menyanyi"],a:0},
+                {q:"Upacara hari besar nasional termasuk...",o:["17 Agustus","Tahun Baru","Valentine","Halloween"],a:0},
+                {q:"Penghormatan militer menggunakan...",o:["Lambaian tangan","Hormat militer ketat","Tepuk tangan","Pelukan"],a:1},
+                {q:"Peserta upacara harus bersikap...",o:["Khidmat","Ramai","Bercanda","Acuh"],a:0}
+            ],
+            posttest: [
+                {q:"Upacara bendera rutin dilaksanakan hari...",o:["Senin","Selasa","Rabu","Kamis"],a:0},
+                {q:"Paskibra singkatan dari...",o:["Pasukan Kibar Bendera","Pasukan Pengibar Bendera","Pasukan Baris Berbaris","Pasukan Bela Negara"],a:1},
+                {q:"Pembina upacara memberikan...",o:["Amanat","Hukuman","Hadiah","Makanan"],a:0},
+                {q:"Pengibaran bendera diiringi lagu...",o:["Bagimu Negeri","Indonesia Raya","Garuda Pancasila","Tanah Airku"],a:1},
+                {q:"Mengheningkan cipta dilakukan untuk...",o:["Mengenang pahlawan","Tidur","Bermain","Makan"],a:0},
+                {q:"Teks Pancasila dibacakan oleh...",o:["Pembaca teks Pancasila","Pembina","Paskibra","Peserta"],a:0},
+                {q:"Setelah Pancasila, dibacakan...",o:["Pembukaan UUD 1945","Doa","Amanat","Lagu"],a:0},
+                {q:"Upacara militer menggunakan...",o:["Senjata","Mainan","Alat musik","Bendera kecil"],a:0},
+                {q:"Komando militer bersifat...",o:["Standar dan tegas","Lembut","Bebas","Tidak teratur"],a:0},
+                {q:"Etika upacara: tidak boleh...",o:["Berbicara saat berlangsung","Berdiri tegak","Khidmat","Hormat"],a:0},
+                {q:"Pemimpin upacara mengambil alih dari...",o:["Pemimpin barisan","Pembina","Paskibra","Peserta"],a:0},
+                {q:"Penurunan bendera dilakukan saat...",o:["Upacara pagi","Upacara sore","Setiap saat","Tidak pernah"],a:1},
+                {q:"Pakaian upacara harus...",o:["Rapi dan lengkap","Bebas","Santai","Casual"],a:0},
+                {q:"Susunan upacara sekolah terdiri dari... peran",o:["5","6","8","10"],a:2},
+                {q:"Pembaca doa berada di urutan...",o:["Pertama","Terakhir sebelum selesai","Kedua","Ketiga"],a:1},
+                {q:"Upacara memupuk rasa...",o:["Nasionalisme","Malas","Acuh","Egois"],a:0},
+                {q:"Bendera yang dikibarkan adalah...",o:["Merah Putih","Merah Biru","Kuning Hijau","Putih Hitam"],a:0},
+                {q:"Permendikbud No. 22/2018 tentang...",o:["Upacara sekolah","Kurikulum","Ujian","Perpustakaan"],a:0},
+                {q:"Formasi militer lebih... dari sekolah",o:["Sederhana","Kompleks","Sama","Santai"],a:1},
+                {q:"Peserta upacara wajib...",o:["Mengikuti seluruh rangkaian","Pulang duluan","Bermain HP","Berbicara"],a:0},
+                {q:"Indonesia Raya dinyanyikan saat...",o:["Pengibaran bendera","Penurunan bendera","Amanat","Doa"],a:0},
+                {q:"Hormat militer memiliki aturan...",o:["Ketat","Bebas","Santai","Tidak ada"],a:0},
+                {q:"Upacara 17 Agustus memperingati...",o:["Kemerdekaan RI","Hari Guru","Hari Ibu","Sumpah Pemuda"],a:0},
+                {q:"Pemimpin lagu bertugas...",o:["Memimpin menyanyikan lagu","Mengibar bendera","Membaca doa","Amanat"],a:0},
+                {q:"Sikap khidmat artinya...",o:["Serius dan menghormati","Bercanda","Malas","Acuh"],a:0},
+                {q:"Tata upacara mengajarkan...",o:["Kedisiplinan dan penghormatan","Kemalasan","Ketidakpedulian","Keegoisan"],a:0},
+                {q:"Amanat pembina berisi...",o:["Pesan dan arahan","Lelucon","Cerita horor","Gossip"],a:0},
+                {q:"Upacara sekolah bersifat...",o:["Wajib","Opsional","Bebas","Tidak penting"],a:0},
+                {q:"Penghormatan peserta dilakukan dengan...",o:["Sikap hormat","Lambaian","Tepuk tangan","Teriakan"],a:0},
+                {q:"Tujuan upacara adalah...",o:["Memupuk nasionalisme dan disiplin","Membuang waktu","Menghukum siswa","Formalitas semata"],a:0}
+            ]
+        },
+        {
+            id: "k10-5",
+            title: "Pengetahuan Ilmu Medan",
+            content: `<h3>A. Pengertian Ilmu Medan</h3><p>Ilmu medan adalah pengetahuan tentang keadaan medan (terrain) yang meliputi bentuk permukaan bumi, vegetasi, hidrologi, dan pengaruhnya terhadap kegiatan operasi atau pergerakan.</p><h3>B. Unsur-Unsur Medan</h3><p>1. <strong>Relief/Bentuk Permukaan</strong> — dataran, perbukitan, pegunungan, lembah, jurang.<br>2. <strong>Vegetasi</strong> — hutan lebat, semak belukar, padang rumput, sawah.<br>3. <strong>Hidrologi</strong> — sungai, danau, rawa, laut.<br>4. <strong>Buatan Manusia</strong> — jalan, jembatan, bangunan, bendungan.</p><h3>C. Jenis-Jenis Medan</h3><p>1. <strong>Medan terbuka</strong> — padang rumput, sawah, lapangan (mudah teramati).<br>2. <strong>Medan tertutup</strong> — hutan, perkebunan (memberikan perlindungan/cover).<br>3. <strong>Medan berbukit</strong> — memberikan keuntungan posisi tinggi.<br>4. <strong>Medan berair</strong> — rawa, sungai (menjadi hambatan pergerakan).</p><h3>D. Orientasi Medan</h3><p>Orientasi medan adalah kemampuan menentukan posisi diri terhadap lingkungan sekitar menggunakan:<br>1. Tanda-tanda alam (matahari, bintang, lumut pada pohon)<br>2. Kompas<br>3. Peta<br>4. Landmark (bangunan, gunung, menara)</p><h3>E. Pengaruh Medan terhadap Gerakan</h3><p>1. Medan datar memudahkan pergerakan tetapi minim perlindungan.<br>2. Medan berbukit memperlambat namun memberikan keunggulan pengamatan.<br>3. Medan berair menghambat dan memerlukan peralatan khusus.<br>4. Medan hutan memberikan perlindungan namun menyulitkan navigasi.</p>`,
+            diagnostik: [
+                {q:"Ilmu medan mempelajari tentang...",o:["Keadaan medan/terrain","Masakan","Musik","Olahraga"],a:0},
+                {q:"Yang termasuk unsur medan adalah...",o:["Relief, vegetasi, hidrologi","Musik, seni, olahraga","Matematika, fisika","Bahasa, sastra"],a:0},
+                {q:"Medan terbuka contohnya...",o:["Hutan lebat","Padang rumput","Gua","Terowongan"],a:1},
+                {q:"Medan tertutup memberikan...",o:["Perlindungan","Bahaya","Tidak ada manfaat","Kerusakan"],a:0},
+                {q:"Orientasi medan menggunakan...",o:["Kompas dan peta","HP saja","Tebak-tebakan","Perasaan"],a:0},
+                {q:"Sungai termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan manusia"],a:2},
+                {q:"Jembatan termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan manusia"],a:3},
+                {q:"Medan berbukit memberikan keuntungan...",o:["Posisi tinggi untuk pengamatan","Tidak ada","Kelemahan","Bahaya"],a:0},
+                {q:"Medan berair menjadi...",o:["Keuntungan besar","Hambatan pergerakan","Tidak berpengaruh","Mempercepat"],a:1},
+                {q:"Tanda alam untuk orientasi antara lain...",o:["Matahari","Handphone","Komputer","TV"],a:0},
+                {q:"Vegetasi artinya...",o:["Tumbuhan/tanaman","Hewan","Air","Batu"],a:0},
+                {q:"Dataran termasuk jenis...",o:["Relief","Hidrologi","Vegetasi","Buatan"],a:0},
+                {q:"Hutan lebat termasuk medan...",o:["Terbuka","Tertutup","Berair","Datar"],a:1},
+                {q:"Landmark contohnya...",o:["Gunung, menara","Awan","Angin","Suara"],a:0},
+                {q:"Medan datar minim...",o:["Perlindungan","Jalan","Air","Udara"],a:0}
+            ],
+            posttest: [
+                {q:"Ilmu medan berguna untuk...",o:["Memahami pengaruh terrain terhadap pergerakan","Memasak","Bernyanyi","Bermain"],a:0},
+                {q:"Unsur medan ada... macam",o:["2","3","4","5"],a:2},
+                {q:"Pegunungan termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:0},
+                {q:"Sawah termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:1},
+                {q:"Rawa termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:2},
+                {q:"Bendungan termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan manusia"],a:3},
+                {q:"Medan terbuka mudah...",o:["Teramati","Tersembunyi","Dilindungi","Gelap"],a:0},
+                {q:"Medan tertutup contohnya...",o:["Lapangan","Hutan","Padang","Pantai"],a:1},
+                {q:"Keuntungan medan berbukit adalah...",o:["Posisi pengamatan tinggi","Sulit bergerak","Tidak ada","Berbahaya"],a:0},
+                {q:"Pergerakan di medan berair memerlukan...",o:["Peralatan khusus","Tidak perlu apa-apa","Mobil","Pesawat"],a:0},
+                {q:"Orientasi dengan matahari: terbit di...",o:["Barat","Timur","Utara","Selatan"],a:1},
+                {q:"Lumut pada pohon tumbuh lebih banyak di sisi...",o:["Yang lembab/teduh","Yang panas","Atas","Bawah tanah"],a:0},
+                {q:"Peta digunakan untuk...",o:["Menentukan posisi dan arah","Bermain","Mewarnai","Dilipat"],a:0},
+                {q:"Kompas menunjuk arah...",o:["Utara magnetik","Selatan","Barat","Timur"],a:0},
+                {q:"Jenis medan ada... macam",o:["2","3","4","5"],a:2},
+                {q:"Medan hutan menyulitkan...",o:["Navigasi","Bernafas","Tidur","Makan"],a:0},
+                {q:"Padang rumput termasuk medan...",o:["Tertutup","Terbuka","Berair","Berbukit"],a:1},
+                {q:"Semak belukar termasuk unsur...",o:["Hidrologi","Vegetasi","Relief","Buatan"],a:1},
+                {q:"Lembah termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:0},
+                {q:"Medan datar memudahkan...",o:["Pergerakan","Perlindungan","Persembunyian","Pendakian"],a:0},
+                {q:"Danau termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:2},
+                {q:"Bangunan termasuk unsur...",o:["Alam","Buatan manusia","Vegetasi","Hidrologi"],a:1},
+                {q:"Tanda alam untuk orientasi adalah...",o:["Bintang dan matahari","HP","Komputer","GPS"],a:0},
+                {q:"Pengaruh medan terhadap operasi sangat...",o:["Besar","Kecil","Tidak ada","Sedikit"],a:0},
+                {q:"Medan berbukit memperlambat...",o:["Pergerakan","Berpikir","Tidur","Makan"],a:0},
+                {q:"Cover artinya...",o:["Perlindungan","Serangan","Makanan","Minuman"],a:0},
+                {q:"Ilmu medan dipelajari untuk...",o:["Kegiatan lapangan dan pertahanan","Hiburan","Masak","Belanja"],a:0},
+                {q:"Perkebunan termasuk medan...",o:["Terbuka","Tertutup","Berair","Datar"],a:1},
+                {q:"Jurang termasuk unsur...",o:["Relief","Vegetasi","Hidrologi","Buatan"],a:0},
+                {q:"Orientasi medan penting agar...",o:["Tidak tersesat","Tersesat","Bingung","Malas"],a:0}
+            ]
+        },
+        {
+            id: "k10-6",
+            title: "Hak Asasi Manusia (HAM)",
+            content: `<h3>A. Pengertian HAM</h3><p>Hak Asasi Manusia adalah hak dasar yang melekat pada diri manusia sejak lahir, bersifat universal, dan tidak dapat dicabut oleh siapapun. (UU No. 39 Tahun 1999 tentang HAM)</p><h3>B. Macam-Macam HAM</h3><p>1. <strong>Hak Sipil dan Politik</strong> — hak hidup, kebebasan berpendapat, hak memilih.<br>2. <strong>Hak Ekonomi, Sosial, Budaya</strong> — hak bekerja, pendidikan, kesehatan.<br>3. <strong>Hak Atas Pembangunan</strong> — hak atas lingkungan yang baik dan sehat.</p><h3>C. Instrumen HAM</h3><p>1. <strong>Internasional</strong>: UDHR (1948), ICCPR, ICESCR.<br>2. <strong>Nasional</strong>: UUD 1945 Pasal 28A-28J, UU No. 39/1999, UU No. 26/2000 tentang Pengadilan HAM.</p><h3>D. HAM dalam Konteks Bela Negara</h3><p>1. Bela negara harus tetap menghormati HAM.<br>2. Penggunaan kekuatan harus proporsional dan sesuai hukum.<br>3. Perlindungan terhadap warga sipil dalam konflik.<br>4. Keseimbangan antara hak dan kewajiban warga negara.</p><h3>E. Kasus Pelanggaran HAM</h3><p>Pelanggaran HAM berat mencakup: genosida, kejahatan terhadap kemanusiaan, kejahatan perang, dan agresi. Indonesia memiliki Komnas HAM sebagai lembaga independen yang mengawasi pelaksanaan HAM.</p><h3>F. Kewajiban Warga Negara terkait HAM</h3><p>1. Menghormati hak orang lain.<br>2. Tidak melakukan diskriminasi.<br>3. Mematuhi hukum yang berlaku.<br>4. Ikut serta dalam upaya penegakan HAM.</p>`,
+            diagnostik: [
+                {q:"HAM adalah hak yang melekat sejak...",o:["Bekerja","Lahir","Sekolah","Menikah"],a:1},
+                {q:"HAM bersifat...",o:["Lokal","Universal","Terbatas","Opsional"],a:1},
+                {q:"UU HAM Indonesia adalah UU No...",o:["39/1999","40/2000","38/1998","41/2001"],a:0},
+                {q:"UDHR ditetapkan tahun...",o:["1945","1948","1950","1955"],a:1},
+                {q:"Hak hidup termasuk hak...",o:["Ekonomi","Sipil dan politik","Budaya","Pembangunan"],a:1},
+                {q:"Hak pendidikan termasuk hak...",o:["Sipil","Ekonomi, sosial, budaya","Politik","Pembangunan"],a:1},
+                {q:"Komnas HAM berfungsi...",o:["Mengawasi pelaksanaan HAM","Membuat undang-undang","Menghukum","Memerintah"],a:0},
+                {q:"Genosida termasuk...",o:["Pelanggaran ringan","Pelanggaran HAM berat","Bukan pelanggaran","Hal biasa"],a:1},
+                {q:"HAM dalam bela negara harus...",o:["Diabaikan","Dihormati","Dilanggar","Tidak penting"],a:1},
+                {q:"Pasal 28A-28J UUD 1945 tentang...",o:["Ekonomi","HAM","Pertahanan","Pendidikan"],a:1},
+                {q:"Penggunaan kekuatan harus...",o:["Berlebihan","Proporsional","Semena-mena","Bebas"],a:1},
+                {q:"Kewajiban WN terkait HAM adalah...",o:["Menghormati hak orang lain","Melanggar hak orang","Diskriminasi","Acuh"],a:0},
+                {q:"UU Pengadilan HAM adalah UU No...",o:["26/2000","27/2001","25/1999","28/2002"],a:0},
+                {q:"Hak memilih termasuk hak...",o:["Ekonomi","Sipil dan politik","Budaya","Sosial"],a:1},
+                {q:"HAM tidak dapat... oleh siapapun",o:["Diberikan","Dicabut","Ditambah","Diubah"],a:1}
+            ],
+            posttest: [
+                {q:"HAM melekat pada manusia sejak...",o:["Lahir","Dewasa","Menikah","Bekerja"],a:0},
+                {q:"Sifat universal HAM berarti...",o:["Berlaku untuk semua manusia","Hanya untuk satu negara","Terbatas","Opsional"],a:0},
+                {q:"UU No. 39/1999 mengatur tentang...",o:["HAM","Pertahanan","Pendidikan","Ekonomi"],a:0},
+                {q:"UDHR singkatan dari...",o:["Universal Declaration of Human Rights","United Declaration of Human Resources","Universal Document of Human Rights","United Declaration of Human Rights"],a:0},
+                {q:"Macam HAM ada... kelompok besar",o:["2","3","4","5"],a:1},
+                {q:"Hak bekerja termasuk hak...",o:["Sipil","Ekonomi, sosial, budaya","Politik","Pembangunan"],a:1},
+                {q:"Kebebasan berpendapat termasuk hak...",o:["Ekonomi","Sipil dan politik","Budaya","Sosial"],a:1},
+                {q:"Hak atas lingkungan sehat termasuk...",o:["Hak sipil","Hak pembangunan","Hak politik","Hak budaya"],a:1},
+                {q:"ICCPR berkaitan dengan hak...",o:["Sipil dan politik","Ekonomi","Sosial","Budaya"],a:0},
+                {q:"ICESCR berkaitan dengan hak...",o:["Sipil","Ekonomi, sosial, budaya","Politik","Pembangunan"],a:1},
+                {q:"Komnas HAM adalah lembaga...",o:["Independen","Pemerintah","Swasta","Militer"],a:0},
+                {q:"Pelanggaran HAM berat mencakup...",o:["Genosida","Pencurian kecil","Pelanggaran lalu lintas","Keterlambatan"],a:0},
+                {q:"Kejahatan terhadap kemanusiaan termasuk...",o:["Pelanggaran ringan","Pelanggaran HAM berat","Hal biasa","Tidak melanggar"],a:1},
+                {q:"Bela negara harus menghormati...",o:["HAM","Keinginan pribadi","Uang","Jabatan"],a:0},
+                {q:"Proporsional artinya...",o:["Berlebihan","Seimbang dan wajar","Semena-mena","Bebas"],a:1},
+                {q:"Perlindungan warga sipil penting dalam...",o:["Konflik bersenjata","Bermain","Olahraga","Masak"],a:0},
+                {q:"Diskriminasi berarti...",o:["Membedakan perlakuan tanpa alasan sah","Keadilan","Kesetaraan","Persaudaraan"],a:0},
+                {q:"UU No. 26/2000 tentang...",o:["Pengadilan HAM","Pendidikan","Ekonomi","Pertahanan"],a:0},
+                {q:"HAM tidak dapat dicabut artinya...",o:["Melekat dan tak terpisahkan","Bisa diambil","Opsional","Sementara"],a:0},
+                {q:"Keseimbangan hak dan kewajiban WN penting untuk...",o:["Keharmonisan","Konflik","Perpecahan","Kerusuhan"],a:0},
+                {q:"Pasal 28A UUD 1945 tentang hak...",o:["Hidup","Bekerja","Memilih","Pendidikan"],a:0},
+                {q:"Kewajiban WN: tidak melakukan...",o:["Diskriminasi","Kebaikan","Penghormatan","Keadilan"],a:0},
+                {q:"Agresi termasuk...",o:["Pelanggaran HAM berat","Hal biasa","Tidak masalah","Pelanggaran ringan"],a:0},
+                {q:"HAM dijamin oleh...",o:["Konstitusi dan UU","Tidak ada jaminan","Hanya militer","Orang kaya"],a:0},
+                {q:"Kejahatan perang melanggar...",o:["HAM","Aturan olahraga","Norma makan","Etika berpakaian"],a:0},
+                {q:"Mematuhi hukum termasuk... WN",o:["Kewajiban","Hak saja","Pilihan","Tidak penting"],a:0},
+                {q:"Ikut menegakkan HAM adalah... setiap WN",o:["Kewajiban","Opsional","Tidak perlu","Hanya tugas polisi"],a:0},
+                {q:"Hak kesehatan termasuk hak...",o:["Sipil","Ekonomi, sosial, budaya","Politik","Pembangunan"],a:1},
+                {q:"HAM dalam UUD 1945 diatur Pasal...",o:["28A-28J","1-5","30-35","40-45"],a:0},
+                {q:"Tujuan penegakan HAM adalah...",o:["Melindungi martabat manusia","Menindas","Diskriminasi","Kekuasaan"],a:0}
+            ]
+        }
+    ],
+    "11": [
+        {
+            id: "k11-1",
+            title: "Ilmu Medan Tingkat Lanjut dan Navigasi Darat",
+            content: `<h3>A. Ilmu Medan Lanjut</h3><p>Pada tingkat lanjut, ilmu medan mempelajari analisis medan yang lebih mendalam untuk perencanaan pergerakan taktis:</p><p>1. <strong>KOCOA (Key terrain, Observation, Cover & Concealment, Obstacles, Avenues of approach)</strong> — kerangka analisis medan taktis.<br>2. <strong>Key Terrain</strong> — medan kunci yang memberikan keuntungan signifikan.<br>3. <strong>Observation & Fields of Fire</strong> — kemampuan mengamati dan jangkauan pandang.<br>4. <strong>Cover & Concealment</strong> — perlindungan dari tembakan (cover) dan pengamatan (concealment).<br>5. <strong>Obstacles</strong> — hambatan alami dan buatan.<br>6. <strong>Avenues of Approach</strong> — jalur pendekatan yang memungkinkan pergerakan.</p><h3>B. Navigasi Darat</h3><p>Navigasi darat adalah kemampuan menentukan posisi, arah, dan rute perjalanan di daratan menggunakan alat bantu dan tanda-tanda alam.</p><h3>C. Metode Navigasi Darat</h3><p>1. <strong>Navigasi dengan peta dan kompas</strong> — metode dasar dan paling reliable.<br>2. <strong>Dead reckoning</strong> — menghitung posisi berdasarkan arah dan jarak dari titik terakhir yang diketahui.<br>3. <strong>Navigasi alam</strong> — menggunakan tanda-tanda alam (matahari, bintang, vegetasi).<br>4. <strong>Terrain association</strong> — mencocokkan medan di lapangan dengan peta.</p><h3>D. Azimuth dan Back Azimuth</h3><p>- <strong>Azimuth</strong>: sudut searah jarum jam dari utara ke titik tujuan (0°-360°).<br>- <strong>Back Azimuth</strong>: arah kebalikan, dihitung dengan menambah/mengurangi 180°.<br>- Jika azimuth < 180°, back azimuth = azimuth + 180°.<br>- Jika azimuth > 180°, back azimuth = azimuth - 180°.</p><h3>E. Langkah-Langkah Navigasi Darat</h3><p>1. Tentukan titik awal dan tujuan pada peta.<br>2. Ukur azimuth dari titik awal ke tujuan.<br>3. Hitung jarak.<br>4. Lakukan pergerakan mengikuti azimuth.<br>5. Verifikasi posisi secara berkala dengan terrain association.</p>`,
+            diagnostik: [
+                {q:"KOCOA adalah kerangka analisis...",o:["Medan taktis","Makanan","Musik","Ekonomi"],a:0},
+                {q:"Key Terrain artinya...",o:["Medan biasa","Medan kunci yang menguntungkan","Medan berbahaya","Medan datar"],a:1},
+                {q:"Cover memberikan perlindungan dari...",o:["Hujan","Tembakan","Panas","Dingin"],a:1},
+                {q:"Concealment melindungi dari...",o:["Tembakan","Pengamatan","Bom","Api"],a:1},
+                {q:"Navigasi darat menggunakan...",o:["Peta dan kompas","Tebakan","Feeling","Keberuntungan"],a:0},
+                {q:"Azimuth diukur dari arah...",o:["Selatan","Utara","Barat","Timur"],a:1},
+                {q:"Dead reckoning menghitung posisi dari...",o:["Titik terakhir yang diketahui","Tebakan","Mimpi","Feeling"],a:0},
+                {q:"Back azimuth dihitung dengan... 180°",o:["Menambah/mengurangi","Mengalikan","Membagi","Mengabaikan"],a:0},
+                {q:"Terrain association adalah...",o:["Mencocokkan medan dengan peta","Bermain","Menebak","Tidur"],a:0},
+                {q:"Obstacles artinya...",o:["Jalan","Hambatan","Keuntungan","Bantuan"],a:1},
+                {q:"Avenues of approach adalah...",o:["Jalur pendekatan","Hambatan","Sungai","Gunung"],a:0},
+                {q:"Rentang azimuth adalah...",o:["0°-90°","0°-180°","0°-360°","0°-270°"],a:2},
+                {q:"Jika azimuth 60°, back azimuth adalah...",o:["120°","180°","240°","300°"],a:2},
+                {q:"Navigasi alam menggunakan...",o:["Matahari dan bintang","GPS","HP","Komputer"],a:0},
+                {q:"Langkah pertama navigasi darat adalah...",o:["Langsung jalan","Tentukan titik awal dan tujuan","Berlari","Tidur"],a:1}
+            ],
+            posttest: [
+                {q:"KOCOA terdiri dari... unsur",o:["3","4","5","6"],a:2},
+                {q:"K dalam KOCOA adalah...",o:["Key terrain","Knowledge","Kinetic","Kingdom"],a:0},
+                {q:"O dalam KOCOA adalah...",o:["Obstacles saja","Observation","Operation","Order"],a:1},
+                {q:"C dalam KOCOA adalah...",o:["Communication","Cover & Concealment","Command","Control"],a:1},
+                {q:"A dalam KOCOA adalah...",o:["Attack","Avenues of approach","Army","Armor"],a:1},
+                {q:"Cover berbeda dari concealment karena...",o:["Cover melindungi dari tembakan, concealment dari pengamatan","Sama saja","Tidak ada bedanya","Cover lebih lemah"],a:0},
+                {q:"Navigasi darat adalah kemampuan...",o:["Menentukan posisi dan rute di daratan","Berenang","Terbang","Menyelam"],a:0},
+                {q:"Metode navigasi paling reliable adalah...",o:["Tebakan","Peta dan kompas","Feeling","Keberuntungan"],a:1},
+                {q:"Dead reckoning memerlukan data...",o:["Arah dan jarak","Warna","Suara","Bau"],a:0},
+                {q:"Azimuth diukur searah...",o:["Jarum jam dari utara","Berlawanan jarum jam","Dari selatan","Dari barat"],a:0},
+                {q:"Azimuth 270° menunjuk ke arah...",o:["Utara","Selatan","Barat","Timur"],a:2},
+                {q:"Back azimuth dari 100° adalah...",o:["280°","200°","80°","260°"],a:0},
+                {q:"Back azimuth dari 200° adalah...",o:["20°","380°","160°","340°"],a:0},
+                {q:"Back azimuth dari 350° adalah...",o:["170°","530°","190°","10°"],a:0},
+                {q:"Terrain association mencocokkan...",o:["Medan lapangan dengan peta","Warna dengan suara","Makanan dengan minuman","Baju dengan celana"],a:0},
+                {q:"Navigasi alam memanfaatkan...",o:["Matahari, bintang, vegetasi","HP","Komputer","TV"],a:0},
+                {q:"Key terrain memberikan...",o:["Keuntungan signifikan","Kerugian","Tidak ada manfaat","Bahaya"],a:0},
+                {q:"Observation berkaitan dengan...",o:["Kemampuan mengamati","Kemampuan berlari","Kemampuan berenang","Kemampuan terbang"],a:0},
+                {q:"Obstacles bisa berupa... dan buatan",o:["Alami","Hanya alami","Hanya buatan","Tidak ada"],a:0},
+                {q:"Verifikasi posisi dilakukan dengan...",o:["Terrain association","Tebakan","Mimpi","Doa"],a:0},
+                {q:"Azimuth 0° menunjuk ke...",o:["Utara","Selatan","Barat","Timur"],a:0},
+                {q:"Azimuth 90° menunjuk ke...",o:["Utara","Selatan","Barat","Timur"],a:3},
+                {q:"Azimuth 180° menunjuk ke...",o:["Utara","Selatan","Barat","Timur"],a:1},
+                {q:"Fields of fire berkaitan dengan...",o:["Jangkauan pandang/tembak","Memasak","Berkebun","Bermain"],a:0},
+                {q:"Hambatan alami contohnya...",o:["Sungai dan jurang","Pagar kawat","Ranjau","Barikade"],a:0},
+                {q:"Hambatan buatan contohnya...",o:["Gunung","Sungai","Ranjau dan kawat berduri","Hutan"],a:2},
+                {q:"Langkah kedua navigasi: ukur...",o:["Azimuth","Berat badan","Tinggi badan","Suhu"],a:0},
+                {q:"Langkah ketiga navigasi: hitung...",o:["Jarak","Uang","Waktu tidur","Kalori"],a:0},
+                {q:"Pergerakan dilakukan mengikuti...",o:["Azimuth yang telah ditentukan","Perasaan","Tebakan","Keberuntungan"],a:0},
+                {q:"Navigasi darat penting untuk...",o:["Kegiatan lapangan dan operasi","Bermain game","Tidur","Menonton TV"],a:0}
+            ]
+        },
+        {
+            id: "k11-2",
+            title: "Pengetahuan Peta",
+            content: `<h3>A. Pengertian Peta</h3><p>Peta adalah gambaran permukaan bumi pada bidang datar dengan skala tertentu menggunakan simbol-simbol.</p><h3>B. Jenis-Jenis Peta</h3><p>1. <strong>Peta Topografi</strong> — menggambarkan bentuk relief muka bumi menggunakan garis kontur.<br>2. <strong>Peta Planimetri</strong> — menggambarkan kenampakan datar (jalan, bangunan, batas wilayah).<br>3. <strong>Peta Tematik</strong> — menggambarkan tema tertentu (iklim, geologi, kepadatan penduduk).</p><h3>C. Komponen Peta</h3><p>1. <strong>Judul</strong> — nama peta<br>2. <strong>Skala</strong> — perbandingan jarak di peta dengan jarak sebenarnya<br>3. <strong>Legenda</strong> — keterangan simbol-simbol<br>4. <strong>Orientasi/Arah Mata Angin</strong> — penunjuk arah utara<br>5. <strong>Grid/Koordinat</strong> — garis bantu penentuan lokasi<br>6. <strong>Garis Kontur</strong> — garis yang menghubungkan titik-titik dengan ketinggian sama</p><h3>D. Skala Peta</h3><p>- <strong>Skala angka</strong>: 1:25.000 (1 cm di peta = 25.000 cm = 250 m di lapangan)<br>- <strong>Skala garis</strong>: diagram batang pada peta<br>- Semakin kecil angka penyebut, semakin detail peta tersebut</p><h3>E. Garis Kontur</h3><p>1. Garis kontur rapat = lereng curam<br>2. Garis kontur renggang = lereng landai<br>3. Garis kontur tidak pernah berpotongan<br>4. Interval kontur (contour interval) = selisih ketinggian antar garis kontur berurutan</p><h3>F. Membaca Koordinat</h3><p>- Koordinat grid: dibaca dari kiri ke kanan (easting) kemudian dari bawah ke atas (northing)<br>- Contoh: 7852 berarti easting 78, northing 52</p>`,
+            diagnostik: [
+                {q:"Peta adalah gambaran permukaan bumi pada...",o:["Bola","Bidang datar","Kubus","Silinder"],a:1},
+                {q:"Peta topografi menggunakan...",o:["Garis kontur","Foto","Lukisan","Teks"],a:0},
+                {q:"Skala 1:25.000 artinya 1 cm di peta =... di lapangan",o:["25 m","250 m","2.500 m","25 km"],a:1},
+                {q:"Legenda berisi...",o:["Keterangan simbol","Judul","Skala","Arah"],a:0},
+                {q:"Garis kontur rapat menunjukkan...",o:["Lereng landai","Lereng curam","Dataran","Laut"],a:1},
+                {q:"Garis kontur tidak pernah...",o:["Berpotongan","Lurus","Melengkung","Tertutup"],a:0},
+                {q:"Koordinat grid dibaca dari...",o:["Kiri ke kanan, bawah ke atas","Atas ke bawah","Kanan ke kiri","Acak"],a:0},
+                {q:"Peta tematik menggambarkan...",o:["Tema tertentu","Semua hal","Relief saja","Jalan saja"],a:0},
+                {q:"Orientasi peta menunjukkan arah...",o:["Selatan","Utara","Barat","Timur"],a:1},
+                {q:"Interval kontur adalah...",o:["Selisih ketinggian antar garis kontur","Jarak horizontal","Lebar peta","Panjang peta"],a:0},
+                {q:"Komponen peta ada... macam utama",o:["3","4","6","8"],a:2},
+                {q:"Skala garis berbentuk...",o:["Angka","Diagram batang","Lingkaran","Segitiga"],a:1},
+                {q:"Easting dibaca ke arah...",o:["Kanan","Kiri","Atas","Bawah"],a:0},
+                {q:"Northing dibaca ke arah...",o:["Kanan","Kiri","Atas","Bawah"],a:2},
+                {q:"Garis kontur renggang menunjukkan...",o:["Curam","Landai","Jurang","Tebing"],a:1}
+            ],
+            posttest: [
+                {q:"Peta menggambarkan permukaan bumi menggunakan...",o:["Simbol-simbol","Kata-kata panjang","Suara","Video"],a:0},
+                {q:"Peta topografi fokus pada...",o:["Relief/bentuk muka bumi","Cuaca","Penduduk","Ekonomi"],a:0},
+                {q:"Peta planimetri menggambarkan...",o:["Kenampakan datar","Relief","Ketinggian","Kedalaman"],a:0},
+                {q:"Judul peta berfungsi...",o:["Menunjukkan nama/isi peta","Hiasan","Tidak penting","Mengisi ruang"],a:0},
+                {q:"Skala peta menunjukkan...",o:["Perbandingan jarak peta dan sebenarnya","Warna","Arah","Tinggi"],a:0},
+                {q:"1:50.000 berarti 1 cm = ... m",o:["50","500","5.000","50.000"],a:1},
+                {q:"Semakin kecil penyebut skala, peta...",o:["Semakin detail","Semakin umum","Semakin buram","Tidak berpengaruh"],a:0},
+                {q:"Grid berfungsi untuk...",o:["Penentuan lokasi","Hiasan","Warna","Arah angin"],a:0},
+                {q:"Garis kontur menghubungkan titik dengan... sama",o:["Warna","Ketinggian","Suhu","Tekanan"],a:1},
+                {q:"Kontur rapat = lereng...",o:["Landai","Curam","Datar","Berair"],a:1},
+                {q:"Kontur renggang = lereng...",o:["Curam","Landai","Tegak","Berair"],a:1},
+                {q:"Kontur yang membentuk lingkaran tertutup menunjukkan...",o:["Bukit atau cekungan","Sungai","Jalan","Batas"],a:0},
+                {q:"Easting = membaca ke...",o:["Kanan","Kiri","Atas","Bawah"],a:0},
+                {q:"Northing = membaca ke...",o:["Kanan","Kiri","Atas","Bawah"],a:2},
+                {q:"Koordinat 6345 berarti easting... northing...",o:["63, 45","6, 345","634, 5","6345, 0"],a:0},
+                {q:"Simbol biru pada peta biasanya...",o:["Air/hidrologi","Hutan","Jalan","Bangunan"],a:0},
+                {q:"Simbol hijau pada peta biasanya...",o:["Air","Vegetasi","Jalan","Bangunan"],a:1},
+                {q:"Simbol hitam pada peta biasanya...",o:["Air","Vegetasi","Buatan manusia","Kontur"],a:2},
+                {q:"Simbol coklat pada peta biasanya...",o:["Air","Vegetasi","Buatan manusia","Relief/kontur"],a:3},
+                {q:"Peta skala besar menampilkan daerah...",o:["Sempit tapi detail","Luas tapi umum","Seluruh dunia","Tidak jelas"],a:0},
+                {q:"Peta skala kecil menampilkan daerah...",o:["Sempit dan detail","Luas tapi kurang detail","Sangat detail","Satu rumah"],a:1},
+                {q:"Contour interval 25m berarti antar garis berbeda...",o:["25 meter ketinggian","25 km","25 cm","25 mm"],a:0},
+                {q:"Peta militer biasanya berskala...",o:["1:25.000 atau 1:50.000","1:1.000.000","1:10","1:100"],a:0},
+                {q:"Meridian adalah garis...",o:["Bujur (utara-selatan)","Lintang (timur-barat)","Diagonal","Acak"],a:0},
+                {q:"Paralel adalah garis...",o:["Bujur","Lintang (timur-barat)","Diagonal","Vertikal"],a:1},
+                {q:"True north adalah...",o:["Utara sebenarnya (kutub)","Utara magnetik","Utara grid","Utara palsu"],a:0},
+                {q:"Magnetic north adalah...",o:["Utara kutub","Utara yang ditunjuk kompas","Utara grid","Selatan"],a:1},
+                {q:"Grid north adalah...",o:["Utara garis grid peta","Utara magnetik","Utara sebenarnya","Selatan"],a:0},
+                {q:"Deklinasi magnetik adalah selisih antara...",o:["True north dan magnetic north","Timur dan barat","Utara dan selatan","Grid dan true north"],a:0},
+                {q:"Membaca peta adalah keterampilan... dalam navigasi",o:["Dasar dan penting","Tidak penting","Opsional","Mewah"],a:0}
+            ]
+        },
+        {
+            id: "k11-3",
+            title: "Pengetahuan Kompas",
+            content: `<h3>A. Pengertian Kompas</h3><p>Kompas adalah alat navigasi yang menggunakan medan magnet bumi untuk menentukan arah mata angin, khususnya arah utara magnetik.</p><h3>B. Jenis-Jenis Kompas</h3><p>1. <strong>Kompas Prisma (Lensatic)</strong> — kompas militer standar dengan presisi tinggi, memiliki penutup dengan garis bidik, cincin azimuth, dan lensa pembesar.<br>2. <strong>Kompas Silva (Baseplate)</strong> — kompas orienteering dengan pelat transparan, cocok digunakan bersama peta.<br>3. <strong>Kompas Digital</strong> — menggunakan sensor elektronik.</p><h3>C. Bagian-Bagian Kompas Prisma</h3><p>1. <strong>Penutup (Cover)</strong> — melindungi dial, memiliki garis bidik (sight wire).<br>2. <strong>Dial/Face</strong> — piringan berputar dengan derajat 0°-360°.<br>3. <strong>Jarum Magnet</strong> — ujung berwarna (biasanya merah/fosfor) menunjuk utara.<br>4. <strong>Lensa Pembesar</strong> — untuk membaca derajat dengan presisi.<br>5. <strong>Bezel Ring</strong> — cincin luar yang dapat diputar untuk menandai azimuth.<br>6. <strong>Luminous Line</strong> — garis bercahaya untuk penggunaan malam.</p><h3>D. Cara Menggunakan Kompas</h3><p>1. <strong>Membidik azimuth</strong>: Buka penutup 90°, angkat kompas sejajar mata, bidik sasaran melalui garis bidik, baca azimuth pada dial.<br>2. <strong>Berjalan dengan azimuth</strong>: Tentukan azimuth tujuan, putar badan hingga garis utara sejajar jarum utara, jalan lurus mengikuti garis bidik.<br>3. <strong>Resection</strong>: Menentukan posisi dengan membidik 2-3 titik yang dikenal dan menarik garis pada peta.</p><h3>E. Hal yang Mempengaruhi Kompas</h3><p>1. Benda logam/besi di dekat kompas.<br>2. Medan magnet buatan (HP, radio, kabel listrik).<br>3. Deklinasi magnetik (perbedaan utara magnetik dan utara sebenarnya).</p>`,
+            diagnostik: [
+                {q:"Kompas menentukan arah menggunakan...",o:["Medan magnet bumi","Bintang","Matahari","GPS"],a:0},
+                {q:"Kompas militer standar adalah...",o:["Silva","Prisma/Lensatic","Digital","Mainan"],a:1},
+                {q:"Jarum kompas menunjuk ke arah...",o:["Selatan","Utara magnetik","Barat","Timur"],a:1},
+                {q:"Garis bidik terdapat pada bagian...",o:["Dial","Penutup","Lensa","Bezel"],a:1},
+                {q:"Dial kompas memiliki derajat...",o:["0°-90°","0°-180°","0°-360°","0°-270°"],a:2},
+                {q:"Kompas Silva cocok digunakan bersama...",o:["Peta","Senjata","Tali","Pisau"],a:0},
+                {q:"Yang mempengaruhi kompas adalah...",o:["Kertas","Benda logam/besi","Kayu","Plastik"],a:1},
+                {q:"Resection menggunakan... titik yang dikenal",o:["1","2-3","10","50"],a:1},
+                {q:"Bezel ring berfungsi...",o:["Menandai azimuth","Membidik","Memperbesar","Melindungi"],a:0},
+                {q:"Lensa pembesar untuk...",o:["Membaca derajat presisi","Melihat bintang","Membakar kertas","Bermain"],a:0},
+                {q:"Deklinasi magnetik adalah perbedaan...",o:["Utara magnetik dan utara sebenarnya","Timur dan barat","Atas dan bawah","Kiri dan kanan"],a:0},
+                {q:"Cara membidik: angkat kompas sejajar...",o:["Perut","Mata","Kaki","Lutut"],a:1},
+                {q:"Luminous line berfungsi untuk...",o:["Penggunaan siang","Penggunaan malam","Hiasan","Tidak ada fungsi"],a:1},
+                {q:"HP dapat mengganggu kompas karena...",o:["Medan magnet buatan","Terlalu berat","Terlalu ringan","Warnanya"],a:0},
+                {q:"Membidik azimuth artinya...",o:["Mengukur sudut ke sasaran dari utara","Menebak arah","Bermain","Tidur"],a:0}
+            ],
+            posttest: [
+                {q:"Kompas bekerja berdasarkan...",o:["Gravitasi","Medan magnet bumi","Angin","Sinar matahari"],a:1},
+                {q:"Arah utara pada kompas ditunjukkan oleh...",o:["Ujung jarum berwarna","Ujung jarum putih","Badan kompas","Penutup"],a:0},
+                {q:"Kompas prisma disebut juga...",o:["Baseplate","Lensatic","Digital","Analog"],a:1},
+                {q:"Kompas Silva disebut juga...",o:["Prisma","Baseplate","Lensatic","Militer"],a:1},
+                {q:"Bagian kompas untuk melindungi dial adalah...",o:["Lensa","Penutup/cover","Bezel","Jarum"],a:1},
+                {q:"Sight wire terdapat pada...",o:["Penutup","Dial","Lensa","Bezel"],a:0},
+                {q:"Dial kompas berputar...",o:["Mengikuti magnet bumi","Acak","Searah jarum jam","Tidak berputar"],a:0},
+                {q:"Derajat 0° pada kompas menunjuk...",o:["Utara","Selatan","Barat","Timur"],a:0},
+                {q:"Derajat 90° menunjuk...",o:["Utara","Selatan","Barat","Timur"],a:3},
+                {q:"Derajat 180° menunjuk...",o:["Utara","Selatan","Barat","Timur"],a:1},
+                {q:"Derajat 270° menunjuk...",o:["Utara","Selatan","Barat","Timur"],a:2},
+                {q:"Bezel ring dapat diputar untuk...",o:["Menandai azimuth","Membidik sasaran","Memperbesar gambar","Membersihkan lensa"],a:0},
+                {q:"Lensa pembesar membantu membaca...",o:["Derajat dengan presisi","Peta","Buku","Koran"],a:0},
+                {q:"Resection menentukan...",o:["Posisi sendiri","Posisi musuh","Arah angin","Kecepatan"],a:0},
+                {q:"Resection memerlukan minimal... titik",o:["1","2","3","5"],a:1},
+                {q:"Benda yang mengganggu kompas...",o:["Logam/besi","Kayu","Kertas","Kain"],a:0},
+                {q:"HP mengganggu kompas karena...",o:["Berat","Medan magnet","Ukuran","Warna"],a:1},
+                {q:"Kabel listrik dapat mengganggu karena...",o:["Panjang","Medan magnet","Warna","Berat"],a:1},
+                {q:"Cara berjalan dengan azimuth: putar badan hingga...",o:["Garis utara sejajar jarum utara","Merasa nyaman","Capek","Pusing"],a:0},
+                {q:"Membidik sasaran melalui...",o:["Garis bidik","Tangan","Kaki","Topi"],a:0},
+                {q:"Kompas digital menggunakan...",o:["Sensor elektronik","Magnet batang","Air raksa","Tali"],a:0},
+                {q:"Keuntungan kompas prisma adalah...",o:["Presisi tinggi","Murah","Ringan","Kecil"],a:0},
+                {q:"Keuntungan kompas Silva adalah...",o:["Cocok dengan peta","Presisi militer","Tahan air","Tahan banting"],a:0},
+                {q:"Deklinasi perlu diperhitungkan agar...",o:["Navigasi akurat","Kompas awet","Peta bersih","Tidak ada alasan"],a:0},
+                {q:"Azimuth dibaca pada...",o:["Dial kompas","Penutup","Lensa","Tali"],a:0},
+                {q:"Jika azimuth tujuan 45°, arah pergerakan ke...",o:["Timur laut","Barat laut","Tenggara","Barat daya"],a:0},
+                {q:"Luminous line bercahaya di...",o:["Gelap/malam","Siang","Sore","Pagi"],a:0},
+                {q:"Kompas harus dijauhkan dari...",o:["Benda bermagnit/logam","Pohon","Tanah","Air"],a:0},
+                {q:"True north dan magnetic north...",o:["Berbeda","Sama persis","Selalu berubah sama","Tidak ada hubungan"],a:0},
+                {q:"Kompas adalah alat navigasi yang...",o:["Penting dan mendasar","Tidak perlu","Opsional","Mewah"],a:0}
+            ]
+        },
+        {
+            id: "k11-4",
+            title: "Caraka / Memelihara Arah",
+            content: `<h3>A. Pengertian Caraka</h3><p>Caraka atau memelihara arah adalah teknik menjaga arah pergerakan tetap konsisten selama perjalanan di lapangan, terutama ketika menghadapi hambatan atau medan yang sulit.</p><h3>B. Tujuan Memelihara Arah</h3><p>1. Mencapai tujuan dengan efisien tanpa tersesat.<br>2. Mempertahankan azimuth yang telah ditentukan.<br>3. Menghemat waktu dan tenaga.</p><h3>C. Teknik-Teknik Memelihara Arah</h3><p>1. <strong>Steering Mark (Tanda Pengarah)</strong> — memilih objek yang terlihat jelas di kejauhan (pohon besar, bukit, menara) sebagai acuan arah, berjalan menuju objek tersebut, kemudian memilih steering mark berikutnya.<br>2. <strong>Metode Offset</strong> — sengaja menyimpang beberapa derajat ke kiri/kanan dari tujuan, sehingga saat sampai di fitur linear (sungai/jalan), sudah tahu harus belok ke mana untuk mencapai tujuan.<br>3. <strong>Boxing/Bypassing Obstacle</strong> — teknik menghindari hambatan dengan membuat gerakan siku-siku: belok 90° → jalan → belok kembali ke azimuth semula → jalan → belok 90° balik → jalan kembali ke jalur semula.<br>4. <strong>Pace Count (Penghitungan Langkah)</strong> — menghitung jumlah langkah untuk mengukur jarak tempuh, 1 pace = 2 langkah, rata-rata 65 pace/100m di medan datar.</p><h3>D. Faktor yang Mempengaruhi Pemeliharaan Arah</h3><p>1. Kondisi medan (hutan, lereng, rawa).<br>2. Cuaca (kabut, hujan, gelap).<br>3. Kelelahan fisik dan mental.<br>4. Hambatan yang mengharuskan bypass.</p><h3>E. Tips Memelihara Arah</h3><p>1. Selalu periksa kompas secara berkala.<br>2. Gunakan steering mark yang jelas dan mudah dikenali.<br>3. Catat pace count untuk setiap leg perjalanan.<br>4. Kerjasama tim — pengarah depan dan navigator belakang.<br>5. Jangan panik jika tersesat — lakukan resection untuk menentukan posisi.</p>`,
+            diagnostik: [
+                {q:"Caraka/memelihara arah bertujuan...",o:["Menjaga arah pergerakan konsisten","Bermain","Tidur","Makan"],a:0},
+                {q:"Steering mark adalah...",o:["Tanda pengarah di kejauhan","Kompas","Peta","GPS"],a:0},
+                {q:"Metode offset sengaja menyimpang agar...",o:["Tahu arah belok saat sampai fitur linear","Tersesat","Bingung","Kelelahan"],a:0},
+                {q:"Boxing digunakan untuk...",o:["Menghindari hambatan","Berlari","Berenang","Memanjat"],a:0},
+                {q:"Pace count mengukur...",o:["Jarak tempuh","Tinggi badan","Berat badan","Suhu"],a:0},
+                {q:"1 pace sama dengan... langkah",o:["1","2","3","4"],a:1},
+                {q:"Rata-rata pace per 100m di medan datar...",o:["50","65","80","100"],a:1},
+                {q:"Faktor yang mempengaruhi pemeliharaan arah...",o:["Kondisi medan dan cuaca","Warna baju","Merek sepatu","Nama"],a:0},
+                {q:"Jika tersesat, lakukan...",o:["Panik","Resection","Menangis","Berteriak"],a:1},
+                {q:"Boxing membuat gerakan...",o:["Siku-siku/90°","Lingkaran","Zigzag","Spiral"],a:0},
+                {q:"Steering mark harus...",o:["Jelas dan mudah dikenali","Kecil dan tersembunyi","Tidak terlihat","Bergerak"],a:0},
+                {q:"Kompas diperiksa secara...",o:["Tidak pernah","Berkala","Sekali saja","Akhir perjalanan"],a:1},
+                {q:"Navigator bertugas...",o:["Mengarahkan pergerakan","Memasak","Tidur","Bermain"],a:0},
+                {q:"Kelelahan mempengaruhi...",o:["Kemampuan memelihara arah","Warna kulit","Tinggi badan","Berat badan"],a:0},
+                {q:"Kabut menyulitkan karena...",o:["Mengurangi jarak pandang","Terlalu terang","Terlalu panas","Terlalu dingin"],a:0}
+            ],
+            posttest: [
+                {q:"Memelihara arah penting agar...",o:["Tidak tersesat","Tersesat","Bingung","Capek"],a:0},
+                {q:"Teknik memelihara arah ada... macam utama",o:["2","3","4","5"],a:2},
+                {q:"Steering mark contohnya...",o:["Pohon besar, bukit, menara","Batu kecil, rumput, semut","Awan, angin, suara","Bayangan"],a:0},
+                {q:"Setelah sampai di steering mark, lakukan...",o:["Pilih steering mark berikutnya","Pulang","Tidur","Berhenti selamanya"],a:0},
+                {q:"Metode offset menyimpang... derajat",o:["Beberapa","90","180","360"],a:0},
+                {q:"Offset berguna saat tujuan berada di...",o:["Fitur linear (sungai/jalan)","Gunung","Langit","Laut dalam"],a:0},
+                {q:"Boxing dimulai dengan belok...",o:["45°","90°","180°","360°"],a:1},
+                {q:"Langkah boxing: belok 90° → jalan → belok kembali ke...",o:["Azimuth semula","Arah acak","Belakang","Kiri terus"],a:0},
+                {q:"1 pace = ... langkah kaki",o:["1","2","3","4"],a:1},
+                {q:"65 pace setara... meter di medan datar",o:["50","100","150","200"],a:1},
+                {q:"Pace count dicatat untuk setiap...",o:["Leg perjalanan","Makan","Istirahat","Tidur"],a:0},
+                {q:"Faktor medan yang mempengaruhi: hutan, lereng, dan...",o:["Rawa","Jalan aspal","Lapangan","Stadion"],a:0},
+                {q:"Cuaca buruk seperti... menyulitkan navigasi",o:["Kabut dan hujan","Cerah","Panas","Kering"],a:0},
+                {q:"Kelelahan menyebabkan...",o:["Akurasi navigasi menurun","Lebih fokus","Lebih cepat","Lebih kuat"],a:0},
+                {q:"Tim navigasi terdiri dari pengarah depan dan...",o:["Navigator belakang","Tukang masak","Penonton","Tidak ada"],a:0},
+                {q:"Resection digunakan saat...",o:["Tersesat/tidak yakin posisi","Santai","Istirahat","Makan"],a:0},
+                {q:"Tips: jangan... jika tersesat",o:["Panik","Tenang","Berpikir","Istirahat"],a:0},
+                {q:"Steering mark yang baik harus terlihat dari...",o:["Jauh","Sangat dekat saja","1 meter","Tidak terlihat"],a:0},
+                {q:"Offset ke kiri berarti saat sampai di fitur, belok ke...",o:["Kanan","Kiri","Lurus","Balik"],a:0},
+                {q:"Boxing memastikan kembali ke... setelah melewati hambatan",o:["Jalur semula","Jalur baru","Arah acak","Titik awal"],a:0},
+                {q:"Pace count di medan berbukit... dari medan datar",o:["Lebih banyak","Lebih sedikit","Sama","Tidak bisa dihitung"],a:0},
+                {q:"Alat utama memelihara arah adalah...",o:["Kompas","HP","Jam","Radio"],a:0},
+                {q:"Memilih steering mark dilakukan setelah...",o:["Menentukan azimuth","Tidur","Makan","Pulang"],a:0},
+                {q:"Fitur linear contohnya...",o:["Sungai, jalan, rel kereta","Gunung","Awan","Bintang"],a:0},
+                {q:"Boxing disebut juga...",o:["Bypassing obstacle","Running","Swimming","Flying"],a:0},
+                {q:"Tujuan pace count adalah...",o:["Mengukur jarak yang ditempuh","Menghitung kalori","Berolahraga","Bermain"],a:0},
+                {q:"Di medan hutan, steering mark...",o:["Sulit ditemukan dari jauh","Sangat mudah","Tidak perlu","Otomatis"],a:0},
+                {q:"Frekuensi cek kompas harus...",o:["Sering/berkala","Tidak pernah","Sekali seumur hidup","Di akhir saja"],a:0},
+                {q:"Kerja tim dalam navigasi sangat...",o:["Penting","Tidak perlu","Menghambat","Merugikan"],a:0},
+                {q:"Caraka merupakan keterampilan... dalam bela negara",o:["Penting","Tidak penting","Opsional","Mewah"],a:0}
+            ]
+        },
+        {
+            id: "k11-5",
+            title: "Komunikasi Sosial",
+            content: `<h3>A. Pengertian Komunikasi Sosial</h3><p>Komunikasi sosial adalah proses penyampaian pesan antara individu atau kelompok dalam masyarakat yang bertujuan untuk membangun pemahaman bersama, mempererat hubungan sosial, dan menyelesaikan masalah secara damai.</p><h3>B. Unsur-Unsur Komunikasi</h3><p>1. <strong>Komunikator</strong> — penyampai pesan<br>2. <strong>Pesan (Message)</strong> — isi yang disampaikan<br>3. <strong>Media/Saluran (Channel)</strong> — cara penyampaian<br>4. <strong>Komunikan</strong> — penerima pesan<br>5. <strong>Umpan Balik (Feedback)</strong> — respon penerima<br>6. <strong>Efek</strong> — dampak/perubahan pada penerima</p><h3>C. Bentuk Komunikasi</h3><p>1. <strong>Verbal</strong> — lisan dan tulisan<br>2. <strong>Non-verbal</strong> — bahasa tubuh, ekspresi wajah, gestur, kontak mata<br>3. <strong>Komunikasi interpersonal</strong> — antar dua orang<br>4. <strong>Komunikasi kelompok</strong> — dalam kelompok kecil/besar<br>5. <strong>Komunikasi massa</strong> — melalui media kepada khalayak luas</p><h3>D. Komunikasi Sosial dalam Bela Negara</h3><p>1. <strong>Membangun kebersamaan</strong> — komunikasi efektif menyatukan perbedaan.<br>2. <strong>Resolusi konflik</strong> — menyelesaikan perselisihan secara musyawarah.<br>3. <strong>Kepemimpinan</strong> — pemimpin yang berkomunikasi baik lebih efektif.<br>4. <strong>Ketahanan sosial</strong> — masyarakat yang komunikatif lebih tahan terhadap provokasi dan hoax.</p><h3>E. Hambatan Komunikasi</h3><p>1. <strong>Hambatan fisik</strong> — jarak, kebisingan<br>2. <strong>Hambatan semantik</strong> — perbedaan bahasa/istilah<br>3. <strong>Hambatan psikologis</strong> — prasangka, emosi<br>4. <strong>Hambatan sosial-budaya</strong> — perbedaan nilai dan norma</p><h3>F. Keterampilan Komunikasi Efektif</h3><p>1. Mendengarkan aktif (active listening)<br>2. Empati<br>3. Kejelasan pesan<br>4. Umpan balik yang konstruktif<br>5. Menghormati perbedaan pendapat</p>`,
+            diagnostik: [
+                {q:"Komunikasi sosial bertujuan...",o:["Membangun pemahaman bersama","Bertengkar","Memisahkan","Merusak"],a:0},
+                {q:"Komunikator adalah...",o:["Penerima pesan","Penyampai pesan","Media","Efek"],a:1},
+                {q:"Komunikan adalah...",o:["Penyampai","Penerima pesan","Media","Saluran"],a:1},
+                {q:"Feedback artinya...",o:["Pesan","Umpan balik","Media","Efek"],a:1},
+                {q:"Komunikasi non-verbal contohnya...",o:["Menulis surat","Bahasa tubuh","Telepon","Email"],a:1},
+                {q:"Unsur komunikasi ada... macam",o:["3","4","5","6"],a:3},
+                {q:"Hambatan semantik berkaitan dengan...",o:["Jarak","Perbedaan bahasa/istilah","Emosi","Nilai budaya"],a:1},
+                {q:"Active listening artinya...",o:["Mendengarkan aktif","Berbicara keras","Diam saja","Mengabaikan"],a:0},
+                {q:"Komunikasi massa menggunakan...",o:["Berbisik","Media kepada khalayak luas","Diam","Isyarat"],a:1},
+                {q:"Resolusi konflik melalui...",o:["Kekerasan","Musyawarah","Perang","Diam"],a:1},
+                {q:"Hambatan psikologis contohnya...",o:["Jarak","Kebisingan","Prasangka dan emosi","Bahasa berbeda"],a:2},
+                {q:"Komunikasi interpersonal terjadi antar...",o:["Banyak orang","Dua orang","Negara","Media"],a:1},
+                {q:"Ketahanan sosial dibangun melalui...",o:["Komunikasi efektif","Diam","Konflik","Perpecahan"],a:0},
+                {q:"Empati dalam komunikasi berarti...",o:["Memahami perasaan lawan bicara","Egois","Acuh","Marah"],a:0},
+                {q:"Hoax dapat dilawan dengan...",o:["Komunikasi yang baik","Diam saja","Menyebarkan lagi","Panik"],a:0}
+            ],
+            posttest: [
+                {q:"Komunikasi sosial adalah proses...",o:["Penyampaian pesan dalam masyarakat","Pertengkaran","Perpecahan","Isolasi"],a:0},
+                {q:"Unsur pertama komunikasi adalah...",o:["Komunikan","Komunikator","Media","Efek"],a:1},
+                {q:"Pesan (message) adalah...",o:["Isi yang disampaikan","Alat","Penerima","Dampak"],a:0},
+                {q:"Channel/saluran adalah...",o:["Cara penyampaian","Isi pesan","Penerima","Pengirim"],a:0},
+                {q:"Efek komunikasi adalah...",o:["Dampak pada penerima","Isi pesan","Media","Pengirim"],a:0},
+                {q:"Komunikasi verbal meliputi...",o:["Lisan dan tulisan","Gestur saja","Ekspresi saja","Kontak mata"],a:0},
+                {q:"Bahasa tubuh termasuk komunikasi...",o:["Verbal","Non-verbal","Massa","Digital"],a:1},
+                {q:"Komunikasi kelompok terjadi dalam...",o:["Dua orang","Kelompok kecil/besar","Massa","Individu saja"],a:1},
+                {q:"Komunikasi massa menjangkau...",o:["Satu orang","Khalayak luas","Dua orang","Satu kelompok"],a:1},
+                {q:"Dalam bela negara, komunikasi membangun...",o:["Kebersamaan","Perpecahan","Konflik","Perang"],a:0},
+                {q:"Musyawarah adalah bentuk...",o:["Resolusi konflik","Pertengkaran","Kekerasan","Peperangan"],a:0},
+                {q:"Pemimpin efektif harus...",o:["Berkomunikasi baik","Diam","Egois","Acuh"],a:0},
+                {q:"Masyarakat komunikatif lebih tahan terhadap...",o:["Provokasi dan hoax","Makanan","Penyakit","Hujan"],a:0},
+                {q:"Hambatan fisik contohnya...",o:["Jarak dan kebisingan","Emosi","Bahasa","Budaya"],a:0},
+                {q:"Perbedaan nilai termasuk hambatan...",o:["Fisik","Semantik","Psikologis","Sosial-budaya"],a:3},
+                {q:"Keterampilan komunikasi efektif mencakup...",o:["Active listening dan empati","Mengabaikan","Diam","Marah"],a:0},
+                {q:"Kejelasan pesan penting agar...",o:["Tidak terjadi kesalahpahaman","Membingungkan","Menipu","Mengacaukan"],a:0},
+                {q:"Umpan balik konstruktif artinya...",o:["Membangun dan positif","Menghina","Menyerang","Mengabaikan"],a:0},
+                {q:"Menghormati perbedaan pendapat termasuk...",o:["Keterampilan komunikasi","Kelemahan","Tidak penting","Masalah"],a:0},
+                {q:"Gestur termasuk komunikasi...",o:["Verbal","Non-verbal","Massa","Tulisan"],a:1},
+                {q:"Kontak mata termasuk komunikasi...",o:["Verbal","Non-verbal","Massa","Tulisan"],a:1},
+                {q:"Ekspresi wajah termasuk...",o:["Verbal","Non-verbal","Massa","Digital"],a:1},
+                {q:"Prasangka termasuk hambatan...",o:["Fisik","Semantik","Psikologis","Sosial"],a:2},
+                {q:"Emosi berlebihan termasuk hambatan...",o:["Fisik","Semantik","Psikologis","Budaya"],a:2},
+                {q:"Komunikasi efektif menyatukan...",o:["Perbedaan","Kesamaan saja","Tidak ada","Konflik"],a:0},
+                {q:"Kebisingan termasuk hambatan...",o:["Fisik","Semantik","Psikologis","Budaya"],a:0},
+                {q:"Komunikasi yang baik menghasilkan...",o:["Ketahanan sosial","Perpecahan","Konflik","Perang"],a:0},
+                {q:"Bentuk komunikasi ada... macam besar",o:["2","3","4","5"],a:3},
+                {q:"Tujuan komunikasi sosial dalam bela negara...",o:["Memperkuat persatuan bangsa","Memecah belah","Konflik","Perang saudara"],a:0},
+                {q:"Komunikasi adalah keterampilan yang...",o:["Dapat dipelajari dan ditingkatkan","Tidak bisa dipelajari","Hanya bakat","Tidak penting"],a:0}
+            ]
+        }
+    ]
+};
+
+let currentClass = "10";
+let currentMaterial = null;
+let currentTestType = null;
+let allScores = [];
+
+// ===== VIEWS =====
+function showView(id) {
+    ['view-home','view-material','view-assessment','view-result','view-scores'].forEach(v => {
+        document.getElementById(v).classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+    window.scrollTo(0, 0);
+}
+
+function renderMaterials() {
+    const grid = document.getElementById('material-grid');
+    const materials = materialsData[currentClass];
+    grid.innerHTML = '';
+    materials.forEach((m, i) => {
+        const card = document.createElement('button');
+        card.className = 'text-left p-5 rounded-xl bg-white shadow hover:shadow-lg transition border border-gray-100 hover:border-emerald-300';
+        card.innerHTML = `<span class="inline-block w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center mb-3">${i+1}</span><h3 class="font-semibold text-gray-900 leading-tight">${m.title}</h3>`;
+        card.onclick = () => openMaterial(m);
+        grid.appendChild(card);
+    });
+}
+
+function openMaterial(m) {
+    currentMaterial = m;
+    document.getElementById('material-title').textContent = m.title;
+    document.getElementById('material-content').innerHTML = m.content;
+    showView('view-material');
+}
+
+function startAssessment(type) {
+    currentTestType = type;
+    document.getElementById('name-form').classList.remove('hidden');
+    document.getElementById('quiz-container').classList.add('hidden');
+    document.getElementById('student-name-input').value = '';
+    showView('view-assessment');
+}
+
+function beginQuiz() {
+    const name = document.getElementById('student-name-input').value.trim();
+    if (!name) { document.getElementById('student-name-input').focus(); return; }
+    document.getElementById('name-form').classList.add('hidden');
+    document.getElementById('quiz-container').classList.remove('hidden');
+
+    const questions = currentTestType === 'diagnostik' ? currentMaterial.diagnostik : currentMaterial.posttest;
+    const title = currentTestType === 'diagnostik' ? 'Diagnostik' : 'Post-Test';
+    document.getElementById('quiz-title').textContent = `${title} — ${currentMaterial.title}`;
+    document.getElementById('quiz-progress').textContent = `${questions.length} soal`;
+
+    const container = document.getElementById('quiz-questions');
+    container.innerHTML = '';
+    questions.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-lg shadow p-4 border border-gray-100';
+        div.innerHTML = `<p class="font-medium text-gray-800 mb-3">${i+1}. ${q.q}</p><div class="space-y-2">${q.o.map((opt, oi) => `<label class="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer"><input type="radio" name="q${i}" value="${oi}" class="mt-1 accent-emerald-600"><span class="text-gray-700">${opt}</span></label>`).join('')}</div>`;
+        container.appendChild(div);
+    });
+    document.getElementById('btn-submit-quiz').classList.remove('hidden');
+}
+
+async function submitQuiz() {
+    const questions = currentTestType === 'diagnostik' ? currentMaterial.diagnostik : currentMaterial.posttest;
+    let correct = 0;
+    let allAnswered = true;
+    questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!selected) { allAnswered = false; return; }
+        if (parseInt(selected.value) === q.a) correct++;
+    });
+    if (!allAnswered) {
+        // highlight unanswered
+        questions.forEach((q, i) => {
+            const s = document.querySelector(`input[name="q${i}"]:checked`);
+            const card = document.querySelectorAll('#quiz-questions > div')[i];
+            if (!s) card.classList.add('ring-2','ring-red-400');
+            else card.classList.remove('ring-2','ring-red-400');
+        });
+        return;
+    }
+
+    const score = Math.round((correct / questions.length) * 100);
+    const name = document.getElementById('student-name-input').value.trim();
+
+    // Save
+    const btn = document.getElementById('btn-submit-quiz');
+    btn.disabled = true;
+    btn.textContent = 'Menyimpan...';
+
+    const record = {
+        student_name: name,
+        class: currentClass === '10' ? 'X' : 'XI',
+        subject: currentMaterial.title,
+        test_type: currentTestType === 'diagnostik' ? 'Diagnostik' : 'Post-Test',
+        score: score,
+        total_correct: correct,
+        total_questions: questions.length,
+        completed_at: new Date().toISOString()
+    };
+
+    const result = await window.dataSdk.create(record);
+    btn.disabled = false;
+    btn.textContent = 'Selesai & Lihat Nilai';
+
+    // Show result
+    document.getElementById('result-icon').textContent = score >= 75 ? '🎉' : score >= 50 ? '💪' : '📚';
+    document.getElementById('result-heading').textContent = score >= 75 ? 'Luar Biasa!' : score >= 50 ? 'Cukup Baik!' : 'Tetap Semangat!';
+    document.getElementById('result-detail').textContent = `${name} — ${correct}/${questions.length} benar`;
+    document.getElementById('result-score').textContent = score;
+    showView('view-result');
+}
+
+function renderScores() {
+    const wrap = document.getElementById('scores-table-wrap');
+    const empty = document.getElementById('scores-empty');
+    if (allScores.length === 0) {
+        wrap.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+    }
+    empty.classList.add('hidden');
+    const sorted = [...allScores].sort((a,b) => new Date(b.completed_at) - new Date(a.completed_at));
+    wrap.innerHTML = `<table class="w-full text-sm"><thead class="bg-emerald-50"><tr><th class="p-3 text-left">Nama</th><th class="p-3">Kelas</th><th class="p-3 text-left">Materi</th><th class="p-3">Tipe</th><th class="p-3">Nilai</th><th class="p-3">Tanggal</th></tr></thead><tbody>${sorted.map(s => `<tr class="border-t"><td class="p-3">${s.student_name}</td><td class="p-3 text-center">${s.class}</td><td class="p-3 text-left max-w-[200px] truncate">${s.subject}</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-xs font-medium ${s.test_type==='Diagnostik'?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800'}">${s.test_type}</span></td><td class="p-3 text-center font-bold ${s.score>=75?'text-emerald-600':s.score>=50?'text-amber-600':'text-red-500'}">${s.score}</td><td class="p-3 text-center text-gray-500">${new Date(s.completed_at).toLocaleDateString('id-ID')}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ===== EVENT LISTENERS =====
+document.getElementById('btn-kelas10').onclick = () => {
+    currentClass = '10';
+    document.getElementById('btn-kelas10').className = 'px-5 py-2 rounded-full font-semibold bg-emerald-700 text-white transition';
+    document.getElementById('btn-kelas11').className = 'px-5 py-2 rounded-full font-semibold bg-gray-200 text-gray-700 transition';
+    renderMaterials();
+};
+document.getElementById('btn-kelas11').onclick = () => {
+    currentClass = '11';
+    document.getElementById('btn-kelas11').className = 'px-5 py-2 rounded-full font-semibold bg-emerald-700 text-white transition';
+    document.getElementById('btn-kelas10').className = 'px-5 py-2 rounded-full font-semibold bg-gray-200 text-gray-700 transition';
+    renderMaterials();
+};
+document.getElementById('btn-back-home').onclick = () => showView('view-home');
+document.getElementById('btn-back-material').onclick = () => showView('view-material');
+document.getElementById('btn-back-home2').onclick = () => showView('view-home');
+document.getElementById('btn-back-home3').onclick = () => showView('view-home');
+document.getElementById('btn-diagnostik').onclick = () => startAssessment('diagnostik');
+document.getElementById('btn-posttest').onclick = () => startAssessment('posttest');
+document.getElementById('btn-start-test').onclick = () => beginQuiz();
+document.getElementById('btn-submit-quiz').onclick = () => submitQuiz();
+document.getElementById('btn-scores').onclick = () => { renderScores(); showView('view-scores'); };
+
+// ===== DATA SDK =====
+const dataHandler = {
+    onDataChanged(data) {
+        allScores = data;
+    }
+};
+
+(async () => {
+    await window.dataSdk.init(dataHandler);
+    renderMaterials();
+    lucide.createIcons();
+})();
+</script>
+ </body>
+</html>
